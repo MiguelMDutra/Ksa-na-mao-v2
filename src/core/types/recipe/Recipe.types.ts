@@ -1,4 +1,5 @@
 import { Model, InferAttributes, InferCreationAttributes } from "sequelize";
+import { RecipeIngredientsCreate } from "./RecipeIngredient.types";
 
 export class RecipeModel extends Model<
   InferAttributes<RecipeModel>,
@@ -21,6 +22,7 @@ export interface RecipeCreateOrUpdate {
   originalRecipeId?: number;
   title: string;
   description?: string;
+  recipeIngredients: RecipeIngredientsCreate[];
   isPublic: boolean;
   category: string;
 }

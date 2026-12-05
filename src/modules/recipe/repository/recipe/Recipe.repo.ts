@@ -1,7 +1,10 @@
 import { OffsetLimit } from "@src/core/types/auxiliary-types/options/pagination.types";
-import { RecipeModel } from "@src/core/types/recipe/Recipe.types";
+import {
+  RecipeCreateOrUpdate,
+  RecipeModel,
+} from "@src/core/types/recipe/Recipe.types";
 import models from "@src/database/models";
-import { WhereOptions } from "sequelize";
+import { Transaction, WhereOptions } from "sequelize";
 
 const recipeModel = models.recipe;
 
@@ -23,6 +26,27 @@ class RecipeRepo {
       limit: offsetLimit.limit,
       offset: offsetLimit.offset,
     });
+  }
+
+  async postRecipe(
+    data: RecipeCreateOrUpdate,
+    userId: number,
+    t: Transaction,
+  ): Promise<[RecipeModel, boolean]> {
+    const [recipe, created] = await recipeModel.findOrCreate({
+      where: {
+        title: data.title,
+        userId,
+      },
+      defaults: {
+        title: data.title,
+        description: data.description,
+        isPublic: data.isPublic,
+        category: data.category,
+      },
+      transaction: t,
+    });
+    return [recipe, created];
   }
 }
 
