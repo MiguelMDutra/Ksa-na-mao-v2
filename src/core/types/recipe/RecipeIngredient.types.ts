@@ -19,3 +19,8 @@ export interface RecipeIngredientsCreate {
   ingredientId: number;
   quantity: number;
 }
+
+export interface RecipeIngredientsUpdate {
+  unitId?: number;
+  quantity?: number;
+}

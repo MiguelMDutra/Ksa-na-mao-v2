@@ -1,6 +1,7 @@
 import {
   RecipeIngredientModel,
   RecipeIngredientsCreate,
+  RecipeIngredientsUpdate,
 } from "@src/core/types/recipe/RecipeIngredient.types";
 import models from "@src/database/models";
 import { Transaction } from "sequelize";
@@ -26,6 +27,17 @@ class RecipeIngredientRepo {
       });
 
     return [RecipeIngredient, created];
+  }
+
+  async updateRecipeIngredient(
+    data: RecipeIngredientsUpdate,
+    recipeId: number,
+    ingredientId: number,
+  ): Promise<number> {
+    const [affectedCount] = await recipeIngredientModel.update(data, {
+      where: { recipeId, ingredientId },
+    });
+    return affectedCount;
   }
 }
 
