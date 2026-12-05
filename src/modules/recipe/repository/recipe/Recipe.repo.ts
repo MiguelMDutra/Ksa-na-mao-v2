@@ -17,6 +17,10 @@ class RecipeRepo {
     });
   }
 
+  async getRecipesById(recipeId: number): Promise<RecipeModel | null> {
+    return await recipeModel.findByPk(recipeId);
+  }
+
   async getAllMyRecipes(
     where: WhereOptions,
     offsetLimit: OffsetLimit,
