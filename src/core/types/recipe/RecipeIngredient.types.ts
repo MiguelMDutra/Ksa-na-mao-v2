@@ -24,3 +24,12 @@ export interface RecipeIngredientsUpdate {
   unitId?: number;
   quantity?: number;
 }
+
+export interface RecipeIngredientsGet {
+  recipeId: number;
+  unitId: number;
+  abbreviation: string;
+  ingredientId: number;
+  name: string;
+  quantity: number;
+}

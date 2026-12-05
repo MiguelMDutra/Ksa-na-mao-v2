@@ -1,14 +1,55 @@
+import { OffsetLimit } from "@src/core/types/auxiliary-types/options/pagination.types";
 import {
   RecipeIngredientModel,
   RecipeIngredientsCreate,
+  RecipeIngredientsGet,
   RecipeIngredientsUpdate,
 } from "@src/core/types/recipe/RecipeIngredient.types";
 import models from "@src/database/models";
 import { Transaction } from "sequelize";
 
 const recipeIngredientModel = models.recipeIngredient;
+const unitModel = models.unit;
+const ingredientModel = models.ingredient;
 
 class RecipeIngredientRepo {
+  async getRecipeIngredients(
+    recipeId: number,
+    offsetLimit: OffsetLimit,
+  ): Promise<RecipeIngredientsGet[]> {
+    const response = await recipeIngredientModel.findAll({
+      where: { recipeId },
+      offset: offsetLimit.offset,
+      limit: offsetLimit.limit,
+      attributes: {
+        exclude: ["recipeIngredientId", "createdAt", "updatedAt"],
+      },
+      include: [
+        {
+          model: unitModel,
+          attributes: ["abbreviation"],
+        },
+        {
+          model: ingredientModel,
+          attributes: ["name"],
+        },
+      ],
+    });
+
+    return response.map((item) => {
+      const data = item.toJSON();
+
+      return {
+        recipeId: data.recipeId,
+        unitId: data.unitId,
+        ingredientId: data.ingredientId,
+        quantity: data.quantity,
+        abbreviation: data.unit.abbreviation,
+        name: data.ingredient.name,
+      };
+    });
+  }
+
   async createRecipeIngredient(
     ingredient: RecipeIngredientsCreate,
     recipeId: number,
