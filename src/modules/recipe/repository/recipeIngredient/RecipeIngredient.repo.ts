@@ -15,12 +15,12 @@ const ingredientModel = models.ingredient;
 class RecipeIngredientRepo {
   async getRecipeIngredients(
     recipeId: number,
-    offsetLimit: OffsetLimit,
+    offsetLimit?: OffsetLimit,
   ): Promise<RecipeIngredientsGet[]> {
     const response = await recipeIngredientModel.findAll({
       where: { recipeId },
-      offset: offsetLimit.offset,
-      limit: offsetLimit.limit,
+      offset: offsetLimit?.offset,
+      limit: offsetLimit?.limit,
       attributes: {
         exclude: ["recipeIngredientId", "createdAt", "updatedAt", "deletedAt"],
       },
