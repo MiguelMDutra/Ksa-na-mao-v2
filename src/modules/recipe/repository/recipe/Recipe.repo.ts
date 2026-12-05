@@ -56,10 +56,18 @@ class RecipeRepo {
 
   async updateRecipe(data: RecipeUpdate, recipeId: number): Promise<number> {
     const [affectedCount] = await recipeModel.update(data, {
-      where: { id: recipeId },
+      where: { recipeId },
     });
 
     return affectedCount;
+  }
+
+  async deleteRecipe(recipeId: number): Promise<number> {
+    const destroyed = await recipeModel.destroy({
+      where: { recipeId },
+    });
+
+    return destroyed;
   }
 }
 
