@@ -1,8 +1,8 @@
 import { Model, InferAttributes, InferCreationAttributes } from "sequelize";
 
-export class PantryIngredient extends Model<
-  InferAttributes<PantryIngredient>,
-  InferCreationAttributes<PantryIngredient>
+export class RecipeIngredientModel extends Model<
+  InferAttributes<RecipeIngredientModel>,
+  InferCreationAttributes<RecipeIngredientModel>
 > {
   declare recipeIngredientId: number;
   declare ingredientId: number;
