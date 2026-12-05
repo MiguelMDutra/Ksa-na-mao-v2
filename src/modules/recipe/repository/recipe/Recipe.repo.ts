@@ -12,6 +12,17 @@ class RecipeRepo {
       offset: offsetLimit.offset,
     });
   }
+
+  async getAllMyRecipes(
+    id: number,
+    offsetLimit: OffsetLimit,
+  ): Promise<RecipeModel[]> {
+    return await recipeModel.findAll({
+      where: { userId: id },
+      limit: offsetLimit.limit,
+      offset: offsetLimit.offset,
+    });
+  }
 }
 
 export default RecipeRepo;
