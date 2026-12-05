@@ -70,11 +70,16 @@ export default (sequelize: Sequelize) => {
         type: DataTypes.DATE,
         allowNull: true,
       },
+      deletedAt: {
+        type: DataTypes.DATE,
+        allowNull: true,
+      },
     },
     {
       sequelize,
       modelName: "RecipeIngredient",
       tableName: "RecipeIngredients",
+      paranoid: true,
     },
   );
   return RecipeIngredient;

@@ -22,7 +22,7 @@ class RecipeIngredientRepo {
       offset: offsetLimit.offset,
       limit: offsetLimit.limit,
       attributes: {
-        exclude: ["recipeIngredientId", "createdAt", "updatedAt"],
+        exclude: ["recipeIngredientId", "createdAt", "updatedAt", "deletedAt"],
       },
       include: [
         {
@@ -79,6 +79,15 @@ class RecipeIngredientRepo {
       where: { recipeId, ingredientId },
     });
     return affectedCount;
+  }
+
+  async deleteRecipeIngredient(
+    recipeId: number,
+    ingredientId: number,
+  ): Promise<number> {
+    return await recipeIngredientModel.destroy({
+      where: { recipeId, ingredientId },
+    });
   }
 }
 
