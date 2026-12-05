@@ -1,8 +1,5 @@
 import BadRequest from "@src/core/errors/BadRequest.error";
-import {
-  RecipeCreateOrUpdate,
-  RecipeModel,
-} from "@src/core/types/recipe/Recipe.types";
+import { RecipeCreate, RecipeModel } from "@src/core/types/recipe/Recipe.types";
 import { MessageOnly } from "@src/core/types/auxiliary-types/responses/messageOnly";
 import RecipeRepo from "../../repository/recipe/Recipe.repo";
 import models from "@src/database/models";
@@ -14,10 +11,7 @@ const rr = new RecipeRepo();
 const sequelize = models.sequelize;
 
 class PostRecipe {
-  async execute(
-    data: RecipeCreateOrUpdate,
-    userId: number,
-  ): Promise<MessageOnly> {
+  async execute(data: RecipeCreate, userId: number): Promise<MessageOnly> {
     await sequelize.transaction(async (t) => {
       const [recipe, created]: [RecipeModel, boolean] = await rr.postRecipe(
         data,

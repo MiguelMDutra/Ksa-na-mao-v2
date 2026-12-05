@@ -17,14 +17,20 @@ export class RecipeModel extends Model<
   declare deletedAt: Date;
 }
 
-export interface RecipeCreateOrUpdate {
+export interface RecipeCreate {
   userId: number;
-  originalRecipeId?: number;
   title: string;
   description?: string;
   recipeIngredients: RecipeIngredientsCreate[];
   isPublic: boolean;
   category: string;
+}
+
+export interface RecipeUpdate {
+  title?: string;
+  description?: string;
+  isPublic?: boolean;
+  category?: string;
 }
 
 export interface RecipeGet {

@@ -1,7 +1,8 @@
 import { OffsetLimit } from "@src/core/types/auxiliary-types/options/pagination.types";
 import {
-  RecipeCreateOrUpdate,
+  RecipeCreate,
   RecipeModel,
+  RecipeUpdate,
 } from "@src/core/types/recipe/Recipe.types";
 import models from "@src/database/models";
 import { Transaction, WhereOptions } from "sequelize";
@@ -33,7 +34,7 @@ class RecipeRepo {
   }
 
   async postRecipe(
-    data: RecipeCreateOrUpdate,
+    data: RecipeCreate,
     userId: number,
     t: Transaction,
   ): Promise<[RecipeModel, boolean]> {
@@ -51,6 +52,14 @@ class RecipeRepo {
       transaction: t,
     });
     return [recipe, created];
+  }
+
+  async updateRecipe(data: RecipeUpdate, recipeId: number): Promise<number> {
+    const [affectedCount] = await recipeModel.update(data, {
+      where: { id: recipeId },
+    });
+
+    return affectedCount;
   }
 }
 
