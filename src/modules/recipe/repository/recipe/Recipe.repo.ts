@@ -1,6 +1,7 @@
 import { OffsetLimit } from "@src/core/types/auxiliary-types/options/pagination.types";
 import { RecipeModel } from "@src/core/types/recipe/Recipe.types";
 import models from "@src/database/models";
+import { WhereOptions } from "sequelize";
 
 const recipeModel = models.recipe;
 
@@ -14,11 +15,11 @@ class RecipeRepo {
   }
 
   async getAllMyRecipes(
-    id: number,
+    where: WhereOptions,
     offsetLimit: OffsetLimit,
   ): Promise<RecipeModel[]> {
     return await recipeModel.findAll({
-      where: { userId: id },
+      where,
       limit: offsetLimit.limit,
       offset: offsetLimit.offset,
     });
