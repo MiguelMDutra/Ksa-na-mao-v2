@@ -7,9 +7,11 @@ import BadRequest from "@src/core/errors/BadRequest.error";
 import models from "@src/database/models";
 import RecipeHelper from "../../repository/recipe/Recipe.HELPER";
 import RecipeIngredientRepo from "../../repository/recipeIngredient/RecipeIngredient.repo";
+import UnitRepo from "@src/modules/ingredient/repository/units/Unit.repository";
 import { Transaction } from "sequelize";
 const rh = new RecipeHelper();
 const rir = new RecipeIngredientRepo();
+const unitRepo = new UnitRepo();
 const sequelize = models.sequelize;
 
 class CreateRecipeIngredient {
@@ -20,7 +22,7 @@ class CreateRecipeIngredient {
     t?: Transaction,
   ): Promise<void> {
     if (data.length === 0) throw new BadRequest("Não há nada para atualizar!");
-    if (rh.isUserOwner(userId, recipeId) === null)
+    if (!(await rh.isUserOwner(userId, recipeId, t)))
       throw new Forbidden("Você não deveria mudar a receita de outra pessoa!");
 
     if (t) {
@@ -33,6 +35,8 @@ class CreateRecipeIngredient {
     async function create(t2: Transaction): Promise<void> {
       await Promise.all(
         data.map(async (recipeIngredient) => {
+          if (!(await unitRepo.getUnits({ unitId: recipeIngredient.unitId })))
+            throw new BadRequest("Essa unidade não está cadastrada!");
           if (recipeIngredient.quantity <= 0) return;
           const [recipeIngredientResponse, created]: [
             RecipeIngredientModel,

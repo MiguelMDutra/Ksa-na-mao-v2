@@ -1,11 +1,18 @@
 import models from "@src/database/models";
-import { Op } from "sequelize";
+import { Op, Transaction } from "sequelize";
 const recipeModel = models.recipe;
 
 class RecipeHelper {
-  async isUserOwner(userId: number, recipeId: number): Promise<boolean> {
+  async isUserOwner(
+    userId: number,
+    recipeId: number,
+    t?: Transaction,
+  ): Promise<boolean> {
     return (
-      (await recipeModel.findOne({ where: { recipeId, userId } })) !== null
+      (await recipeModel.findOne({
+        where: { recipeId, userId },
+        transaction: t,
+      })) !== null
     );
   }
 
