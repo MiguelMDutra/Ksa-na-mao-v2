@@ -1,6 +1,6 @@
 import express, { NextFunction, Request, Response } from "express";
 import verify from "@src/core/jwt/verifyToken";
-import RecipeIngredientController from "../Controllers/RecipeIngredients.Controller";
+import RecipeIngredientController from "@modules/recipe/Controllers/RecipeIngredients.Controller";
 
 const recipeIngredientController = new RecipeIngredientController();
 const R = express.Router();

@@ -1,5 +1,5 @@
 import verify from "@src/core/jwt/verifyToken";
-import UnitController from "../controllers/Unit.Controller";
+import UnitController from "@modules/ingredient/controllers/Unit.Controller";
 import express, { NextFunction, Request, Response } from "express";
 import { verifyAdmin } from "@src/core/jwt/verifyAdmin";
 const unitController = new UnitController();

@@ -1,5 +1,5 @@
 import express, { Request, Response } from "express";
-import PantryIngredientController from "../Controllers/PantryIngredient.controller";
+import PantryIngredientController from "@modules/pantry/Controllers/PantryIngredient.controller";
 import verify from "@src/core/jwt/verifyToken";
 
 const R = express.Router();

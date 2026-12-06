@@ -1,11 +1,11 @@
 import express, { Express } from "express";
-import user from "@modules/users/routes/users.main.routes";
-import pantry from "@modules/pantry/routes/pantry.routes";
-import ingredient from "@modules/ingredient/routes/ingredientes.routes";
-import pantryIngredient from "@modules/pantry/routes/pantryIngredient.routes";
-import units from "@modules/ingredient/routes/unit.routes";
-import recipeIngredient from "@modules/recipe/routes/recipeIngredient.routes";
-import recipe from "@modules/recipe/routes/recipe.routes";
+import user from "./user/users.main.routes";
+import pantry from "./pantry/pantry.routes";
+import ingredient from "./ingredient/ingredientes.routes";
+import pantryIngredient from "@src/core/routes/pantry/pantryIngredient.routes";
+import units from "./ingredient/unit.routes";
+import recipeIngredient from "./recipe/recipeIngredient.routes";
+import recipe from "./recipe/recipe.routes";
 
 function Routes(app: Express): void {
   app.use(express.json());

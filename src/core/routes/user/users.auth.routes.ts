@@ -1,6 +1,6 @@
 import express, { NextFunction, Request, Response } from "express";
 
-import UserAuth from "../Controllers/Users.auth.controller";
+import UserAuth from "@modules/users/Controllers/Users.auth.controller";
 const userAuth = new UserAuth();
 
 const R = express.Router();

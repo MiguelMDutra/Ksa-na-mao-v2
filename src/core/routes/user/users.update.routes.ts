@@ -1,6 +1,6 @@
 import express, { NextFunction, Request, Response } from "express";
 
-import UserUpdate from "../Controllers/Users.update.controller";
+import UserUpdate from "@modules/users/Controllers/Users.update.controller";
 import verify from "@src/core/jwt/verifyToken";
 const userUpdate = new UserUpdate();
 

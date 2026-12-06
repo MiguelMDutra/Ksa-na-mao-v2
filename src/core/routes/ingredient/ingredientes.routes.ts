@@ -1,5 +1,5 @@
 import verify from "@src/core/jwt/verifyToken";
-import IngredientController from "../controllers/Ingredient.Controller";
+import IngredientController from "@modules/ingredient/controllers/Ingredient.Controller";
 import express, { NextFunction, Request, Response } from "express";
 const ingredientController = new IngredientController();
 const R = express.Router();
