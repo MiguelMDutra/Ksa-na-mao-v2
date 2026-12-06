@@ -5,22 +5,22 @@ import auth from "@src/core/jwt/auth";
 import Conflict from "@src/core/errors/Conflict.error";
 import BadRequest from "@src/core/errors/BadRequest.error";
 
-const ur = new UserRepo();
-const uh = new UserHelper();
+const userRepo = new UserRepo();
+const userHelper = new UserHelper();
 
 class SignUp {
-  static async execute(userData: SignUpData): Promise<string | undefined> {
+  async execute(userData: SignUpData): Promise<string | undefined> {
     if (!userData.email || !userData.password || !userData.username) {
       throw new BadRequest("Algum dado está faltando.");
     }
-    if (await uh.usernameExists(userData.username, "all")) {
+    if (await userHelper.usernameExists(userData.username, "all")) {
       throw new Conflict("Esse username já está sendo usado.");
     }
-    if (await uh.emailExists(userData.email, "all")) {
+    if (await userHelper.emailExists(userData.email, "all")) {
       throw new Conflict("Esse email já está sendo usado.");
     }
 
-    const user = await ur.signUp(userData);
+    const user = await userRepo.signUp(userData);
 
     if (user) {
       const token = auth(user);

@@ -1,15 +1,19 @@
 import { generateToken } from "../helper/generateToken";
 import UserChangeTokenRepository from "../repository/UserChangeToken.repository";
-const uct = new UserChangeTokenRepository();
+const userChangeTokenRepository = new UserChangeTokenRepository();
 
 class UserChangeToken {
   async execute(userId: number, resetEmail: string): Promise<string> {
     let token;
     do {
       token = generateToken();
-    } while (await uct.tokenExists(token));
+    } while (await userChangeTokenRepository.tokenExists(token));
 
-    const generetedToken = await uct.createToken(userId, token, resetEmail);
+    const generetedToken = await userChangeTokenRepository.createToken(
+      userId,
+      token,
+      resetEmail,
+    );
 
     return generetedToken;
   }

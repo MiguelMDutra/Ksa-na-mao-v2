@@ -6,18 +6,15 @@ import models from "@src/database/models";
 import CreateRecipeIngredient from "../RecipeIngredient/CreateRecipeIngredient";
 const createRecipeIngredient = new CreateRecipeIngredient();
 
-const rr = new RecipeRepo();
+const recipeRepo = new RecipeRepo();
 
 const sequelize = models.sequelize;
 
 class PostRecipe {
   async execute(data: RecipeCreate, userId: number): Promise<MessageOnly> {
     await sequelize.transaction(async (t) => {
-      const [recipe, created]: [RecipeModel, boolean] = await rr.postRecipe(
-        data,
-        userId,
-        t,
-      );
+      const [recipe, created]: [RecipeModel, boolean] =
+        await recipeRepo.postRecipe(data, userId, t);
       if (!created)
         throw new BadRequest("Você já tem uma receita com esse nome!");
       await createRecipeIngredient.execute(

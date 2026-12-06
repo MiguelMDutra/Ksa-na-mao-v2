@@ -1,10 +1,11 @@
 import BadRequest from "@src/core/errors/BadRequest.error";
+import Conflict from "@src/core/errors/Conflict.error";
 import { UpdateData } from "@src/core/types/user/User.types";
 import UserHelper from "../../repository/User.HELPER";
-const uh = new UserHelper();
 import UserRepo from "../../repository/User.repository";
-import Conflict from "@src/core/errors/Conflict.error";
-const ur = new UserRepo();
+
+const userHelper = new UserHelper();
+const userRepo = new UserRepo();
 
 class UpdateAccount {
   static async execute(data: UpdateData, userId: number): Promise<object> {
@@ -15,7 +16,7 @@ class UpdateAccount {
       throw new BadRequest("Envie algum dado para editar!");
     }
 
-    const user = (await uh.userAllNoSensitives(userId, [
+    const user = (await userHelper.userAllNoSensitives(userId, [
       "userId",
       "name",
       "bio",
@@ -23,7 +24,7 @@ class UpdateAccount {
     ])) as UpdateData;
 
     if (data.username && data.username !== user.username) {
-      const usernameExists = await uh.usernameExists(data.username);
+      const usernameExists = await userHelper.usernameExists(data.username);
 
       if (usernameExists) {
         throw new Conflict("Esse username já está sendo usado.");
@@ -46,7 +47,7 @@ class UpdateAccount {
       );
     }
 
-    await ur.updateAccount(userId, data);
+    await userRepo.updateAccount(userId, data);
     return { message: "Conta alterada com sucesso" };
   }
 }

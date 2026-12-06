@@ -1,7 +1,7 @@
-import dataSource from "@models";
+import models from "@models";
 import Forbidden from "@src/core/errors/Forbidden.error";
 import { Op } from "sequelize";
-const UserChangeTokenModel = dataSource.userChangeToken;
+const UserChangeTokenModel = models.userChangeToken;
 
 class UserChangeToken {
   async tokenExists(token: string): Promise<boolean> {

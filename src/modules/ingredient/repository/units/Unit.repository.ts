@@ -8,7 +8,7 @@ import { Op, WhereOptions } from "sequelize";
 
 const unitModel = models.unit;
 
-class UnitRepo {
+class UnitRepository {
   async getUnits(where?: WhereOptions): Promise<UnitModel[]> {
     return await unitModel.findAll({ where: where });
   }
@@ -28,4 +28,4 @@ class UnitRepo {
     return affectedCount;
   }
 }
-export default UnitRepo;
+export default UnitRepository;

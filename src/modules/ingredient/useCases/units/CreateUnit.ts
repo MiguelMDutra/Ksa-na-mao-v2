@@ -1,9 +1,9 @@
 import BadRequest from "@src/core/errors/BadRequest.error";
 import { UnitCreate, UnitModel } from "@src/core/types/ingredient/Unit.types";
 import { MessageOnly } from "@src/core/types/auxiliary-types/responses/messageOnly";
-import UnitRepo from "../../repository/units/Unit.repository";
+import UnitRepository from "../../repository/units/Unit.repository";
 
-const ur = new UnitRepo();
+const unitRepository = new UnitRepository();
 
 class CreateUnit {
   async execute(data: UnitCreate): Promise<[UnitModel, MessageOnly]> {
@@ -15,7 +15,8 @@ class CreateUnit {
       throw new BadRequest("Tipo errado.");
     }
 
-    const [unit, created]: [UnitModel, boolean] = await ur.createUnit(data);
+    const [unit, created]: [UnitModel, boolean] =
+      await unitRepository.createUnit(data);
 
     if (!created) throw new BadRequest("Essa unidade de medida já existe!");
 

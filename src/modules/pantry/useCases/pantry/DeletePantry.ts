@@ -5,14 +5,14 @@ import PantryRepository from "../../repository/pantry/Pantry.repository";
 import PantryHelper from "../../repository/pantry/Pantry.HELPER";
 import AppError from "@src/core/errors/AppError.error";
 
-const ph = new PantryHelper();
-const pr = new PantryRepository();
+const pantryHelper = new PantryHelper();
+const pantryRepository = new PantryRepository();
 
 class DeletePantry {
   async execute(id: number, userId: number): Promise<MessageOnly> {
-    const howMany = await ph.howMany(userId);
+    const howMany = await pantryHelper.howMany(userId);
 
-    const creatorId = await ph.isUserOwner(id, userId);
+    const creatorId = await pantryHelper.isUserOwner(id, userId);
 
     if (!creatorId)
       throw new Forbidden("Você só pode apagar os seus estoques.");
@@ -22,7 +22,7 @@ class DeletePantry {
         "Você só pode apagar um estoque se você participa de mais de um.",
       );
 
-    const deleted = await pr.deletePantry(id);
+    const deleted = await pantryRepository.deletePantry(id);
     if (deleted) return { message: "Estoque apagado com sucesso!" };
     throw new AppError("O servidor nao conseguiu acabar a exclusão");
   }

@@ -3,8 +3,8 @@ import NotFound from "@src/core/errors/NotFound.error";
 import RecipeHelper from "../../repository/recipe/Recipe.HELPER";
 import RecipeIngredientRepo from "../../repository/recipeIngredient/RecipeIngredient.repo";
 import RecipeIngredientHelper from "../../repository/recipeIngredient/RecipeIngredient.HELPER";
-const rh = new RecipeHelper();
-const rir = new RecipeIngredientRepo();
+const recipeHelper = new RecipeHelper();
+const recipeIngredientRepo = new RecipeIngredientRepo();
 const rih = new RecipeIngredientHelper();
 
 class CreateRecipeIngredient {
@@ -13,14 +13,19 @@ class CreateRecipeIngredient {
     ingredientId: number,
     userId: number,
   ): Promise<boolean> {
-    if (!(await rh.recipeExists(recipeId)))
+    if (!(await recipeHelper.recipeExists(recipeId)))
       throw new NotFound("A receita não existe.");
     if (!(await rih.ingredientInRecipe(ingredientId, recipeId)))
       throw new NotFound("O ingrediente não existe na receita.");
 
-    if (!(await rh.isUserOwner(userId, recipeId)))
+    if (!(await recipeHelper.isUserOwner(userId, recipeId)))
       throw new Forbidden("Você não deveria apagar a receita de outra pessoa!");
-    if ((await rir.deleteRecipeIngredient(recipeId, ingredientId)) > 0)
+    if (
+      (await recipeIngredientRepo.deleteRecipeIngredient(
+        recipeId,
+        ingredientId,
+      )) > 0
+    )
       return true;
     return false;
   }

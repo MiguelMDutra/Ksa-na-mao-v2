@@ -4,7 +4,7 @@ import { MessageOnly } from "@src/core/types/auxiliary-types/responses/messageOn
 import UnitRepo from "../../repository/units/Unit.repository";
 import Conflict from "@src/core/errors/Conflict.error";
 
-const ur = new UnitRepo();
+const unitRepository = new UnitRepo();
 
 class UpdateUnit {
   async execute(data: UnitUpdate, unitId: number): Promise<MessageOnly> {
@@ -17,7 +17,7 @@ class UpdateUnit {
       throw new BadRequest("Tipo errado.");
     }
 
-    const unit = await ur.getUnits({
+    const unit = await unitRepository.getUnits({
       unitId: unitId,
     });
 
@@ -29,7 +29,7 @@ class UpdateUnit {
       ? data.abbreviation
       : unit[0].abbreviation;
     const realType = data.type ? data.type : unit[0].type;
-    const response = await ur.getUnits({
+    const response = await unitRepository.getUnits({
       name: data.name,
       abbreviation: data.abbreviation,
       type: data.type,
@@ -40,7 +40,7 @@ class UpdateUnit {
         "Já existe uma unidade de medida com essas informações.",
       );
 
-    const affectedCount = await ur.updateUnit(
+    const affectedCount = await unitRepository.updateUnit(
       {
         name: realName,
         abbreviation: realAbbreviation,

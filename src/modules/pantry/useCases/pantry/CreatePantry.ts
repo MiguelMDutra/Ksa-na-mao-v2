@@ -7,9 +7,9 @@ import PantryUsersRepository from "../../repository/pantryUser/PantryUser.reposi
 import PantryUserHelper from "../../repository/pantryUser/PantryUser.HELPER";
 import models from "@src/database/models";
 const sequelize = models.sequelize;
-const pr = new PantryRepository();
-const pur = new PantryUsersRepository();
-const puh = new PantryUserHelper();
+const pantryRepository = new PantryRepository();
+const pantryUsersRepository = new PantryUsersRepository();
+const pantryUserHelper = new PantryUserHelper();
 
 class CreatePantry {
   async execute(data: PantryCreate, t?: Transaction): Promise<boolean> {
@@ -17,7 +17,7 @@ class CreatePantry {
       throw new BadRequest("O estoque precisa de um nome");
     }
 
-    const howMany = await puh.countPantryUser(data.ownerId);
+    const howMany = await pantryUserHelper.countPantryUser(data.ownerId);
 
     if (howMany === 10)
       throw new BadRequest(
@@ -27,13 +27,16 @@ class CreatePantry {
     const createTransaction = async (
       transaction: Transaction,
     ): Promise<boolean> => {
-      const { created, pantryId } = await pr.createPantry(data, transaction);
+      const { created, pantryId } = await pantryRepository.createPantry(
+        data,
+        transaction,
+      );
 
       if (!created) {
         throw new Conflict("Já existe um estoque com esse nome.");
       }
 
-      await pur.createPantryUser(
+      await pantryUsersRepository.createPantryUser(
         { userId: data.ownerId, pantryId: pantryId },
         transaction,
       );

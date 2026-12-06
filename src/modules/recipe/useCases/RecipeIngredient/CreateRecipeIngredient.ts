@@ -9,8 +9,8 @@ import RecipeHelper from "../../repository/recipe/Recipe.HELPER";
 import RecipeIngredientRepo from "../../repository/recipeIngredient/RecipeIngredient.repo";
 import UnitRepo from "@src/modules/ingredient/repository/units/Unit.repository";
 import { Transaction } from "sequelize";
-const rh = new RecipeHelper();
-const rir = new RecipeIngredientRepo();
+const recipeHelper = new RecipeHelper();
+const recipeIngredientRepo = new RecipeIngredientRepo();
 const unitRepo = new UnitRepo();
 const sequelize = models.sequelize;
 
@@ -22,7 +22,7 @@ class CreateRecipeIngredient {
     t?: Transaction,
   ): Promise<void> {
     if (data.length === 0) throw new BadRequest("Não há nada para atualizar!");
-    if (!(await rh.isUserOwner(userId, recipeId, t)))
+    if (!(await recipeHelper.isUserOwner(userId, recipeId, t)))
       throw new Forbidden("Você não deveria mudar a receita de outra pessoa!");
 
     if (t) {
@@ -41,7 +41,11 @@ class CreateRecipeIngredient {
           const [recipeIngredientResponse, created]: [
             RecipeIngredientModel,
             boolean,
-          ] = await rir.createRecipeIngredient(recipeIngredient, recipeId, t2);
+          ] = await recipeIngredientRepo.createRecipeIngredient(
+            recipeIngredient,
+            recipeId,
+            t2,
+          );
 
           if (!created) {
             await recipeIngredientResponse.increment({

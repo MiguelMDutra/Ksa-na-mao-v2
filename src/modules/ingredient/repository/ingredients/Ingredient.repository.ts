@@ -10,7 +10,7 @@ import models from "@src/database/models";
 
 const ingredientModel = models.ingredient;
 
-class IngredientRepo {
+class IngredientRepository {
   async getMyIngredients(
     { offset, limit }: OffsetLimit,
     userId: number,
@@ -56,4 +56,4 @@ class IngredientRepo {
     return affected;
   }
 }
-export default IngredientRepo;
+export default IngredientRepository;

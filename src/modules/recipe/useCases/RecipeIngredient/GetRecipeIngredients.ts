@@ -5,8 +5,8 @@ import { RecipeIngredientsGet } from "@src/core/types/recipe/RecipeIngredient.ty
 import RecipeIngredientRepo from "../../repository/recipeIngredient/RecipeIngredient.repo";
 import RecipeHelper from "../../repository/recipe/Recipe.HELPER";
 
-const rir = new RecipeIngredientRepo();
-const rh = new RecipeHelper();
+const recipeIngredientRepo = new RecipeIngredientRepo();
+const recipeHelper = new RecipeHelper();
 
 class GetRecipeIngredients {
   async execute(
@@ -14,9 +14,12 @@ class GetRecipeIngredients {
     userId: number,
     offsetLimit: OffsetLimit,
   ): Promise<RecipeIngredientsGet[]> {
-    if (!(await rh.isRecipeAccessible(recipeId, userId)))
+    if (!(await recipeHelper.isRecipeAccessible(recipeId, userId)))
       throw new Forbidden("Você não tem acesso a essa receita.");
-    const response = await rir.getRecipeIngredients(recipeId, offsetLimit);
+    const response = await recipeIngredientRepo.getRecipeIngredients(
+      recipeId,
+      offsetLimit,
+    );
     if (response.length > 0) return response;
     throw new NotFound("Essa receita parece não existir!");
   }

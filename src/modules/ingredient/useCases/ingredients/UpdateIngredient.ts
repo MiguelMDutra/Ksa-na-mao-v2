@@ -5,8 +5,8 @@ import { IngredientUpdate } from "@src/core/types/ingredient/Ingredient.types";
 import IngredientHelper from "../../repository/ingredients/Ingredients.HELPER";
 import IngredientRepo from "../../repository/ingredients/Ingredient.repository";
 
-const ih = new IngredientHelper();
-const ir = new IngredientRepo();
+const ingredientHelper = new IngredientHelper();
+const ingredientRepo = new IngredientRepo();
 
 class UpdateIngredient {
   async execute(
@@ -21,7 +21,7 @@ class UpdateIngredient {
       throw new BadRequest("Você precisa mudar algo para atualizar!");
     }
 
-    const ingredient = await ih.findUsersIngredient({
+    const ingredient = await ingredientHelper.findUsersIngredient({
       userId: userId,
       ingredientId: id,
     });
@@ -50,7 +50,7 @@ class UpdateIngredient {
       throw new BadRequest("Você precisa mudar algo para atualizar.");
     }
 
-    const response = await ir.update(data, {
+    const response = await ingredientRepo.update(data, {
       userId: userId,
       ingredientId: id,
     });

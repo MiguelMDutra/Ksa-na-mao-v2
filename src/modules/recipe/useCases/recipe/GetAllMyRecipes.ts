@@ -3,14 +3,14 @@ import RecipeRepo from "../../repository/recipe/Recipe.repo";
 import { RecipeModel } from "@src/core/types/recipe/Recipe.types";
 import { WhereOptions } from "sequelize";
 
-const rr = new RecipeRepo();
+const recipeRepo = new RecipeRepo();
 
 class GetAllMyRecipes {
   async execute(
     offsetLimit: OffsetLimit,
     where: WhereOptions,
   ): Promise<RecipeModel[]> {
-    return await rr.getAllMyRecipes(where, offsetLimit);
+    return await recipeRepo.getAllMyRecipes(where, offsetLimit);
   }
 }
 

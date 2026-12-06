@@ -5,8 +5,8 @@ import UserRepo from "../../repository/User.repository";
 import UserHelper from "../../repository/User.HELPER";
 import Conflict from "@src/core/errors/Conflict.error";
 import { MessageOnly } from "@src/core/types/auxiliary-types/responses/messageOnly";
-const ur = new UserRepo();
-const uh = new UserHelper();
+const userRepo = new UserRepo();
+const userHelper = new UserHelper();
 
 class UpdatePassword {
   static async execute(
@@ -25,7 +25,7 @@ class UpdatePassword {
     ) {
       throw new BadRequest("Informe a senha atual e a nova senha.");
     }
-    const user = await uh.findByIdPassword(userId);
+    const user = await userHelper.findByIdPassword(userId);
 
     const isTheSamePassword = await bcrypt.compare(
       data.newPassword,
@@ -39,7 +39,7 @@ class UpdatePassword {
         throw new Forbidden("Senha incorreta!");
       }
 
-      await ur.updatePassword(data.newPassword, userId);
+      await userRepo.updatePassword(data.newPassword, userId);
 
       return { message: "Conta atualizada com sucesso!" };
     }

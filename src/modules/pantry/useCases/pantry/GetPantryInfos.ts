@@ -5,23 +5,26 @@ import PantryRepository from "../../repository/pantry/Pantry.repository";
 import PantryUsersRepository from "../../repository/pantryUser/PantryUser.repository";
 import PantryHelper from "../../repository/pantry/Pantry.HELPER";
 
-const ph = new PantryHelper();
-const pur = new PantryUsersRepository();
-const pr = new PantryRepository();
+const pantryHelper = new PantryHelper();
+const pantryUsersRepositor = new PantryUsersRepository();
+const pantryRepository = new PantryRepository();
 
 class GetPantryInfos {
   async getPantryInfos(pantryId: number, userId: number): Promise<PantryModel> {
-    const pantryExists = await ph.pantryExists(pantryId);
+    const pantryExists = await pantryHelper.pantryExists(pantryId);
 
     if (!pantryExists) throw new NotFound("Estoque perdido.");
 
-    const membership = await pur.isUserInPantry(userId, pantryId);
+    const membership = await pantryUsersRepositor.isUserInPantry(
+      userId,
+      pantryId,
+    );
 
     if (!membership) {
       throw new Forbidden("Você nao quer ver isso...");
     }
 
-    const pantry = await pr.getPantryInfos(pantryId);
+    const pantry = await pantryRepository.getPantryInfos(pantryId);
 
     return pantry!;
   }

@@ -1,7 +1,7 @@
 import { PantryModel } from "@src/core/types/pantry/Pantry.types";
 import PantryRepository from "../../repository/pantry/Pantry.repository";
 
-const pr = new PantryRepository();
+const pantryRepository = new PantryRepository();
 
 class GetMyPantries {
   async getMyPantries(
@@ -9,7 +9,11 @@ class GetMyPantries {
     offset: number,
     limit: number,
   ): Promise<PantryModel[]> {
-    const response = await pr.getMyPantries(userId, offset, limit);
+    const response = await pantryRepository.getMyPantries(
+      userId,
+      offset,
+      limit,
+    );
     return response;
   }
 }

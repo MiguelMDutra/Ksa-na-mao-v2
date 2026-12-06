@@ -7,9 +7,9 @@ import UserChangeToken from "@src/modules/userChangeTokens/repository/UserChange
 import { UserBasicsPassword } from "@src/core/types/user/User.types";
 import { MessageOnly } from "@src/core/types/auxiliary-types/responses/messageOnly";
 
-const uct = new UserChangeToken();
-const ur = new UserRepo();
-const uh = new UserHelper();
+const userChangeToken = new UserChangeToken();
+const userRepo = new UserRepo();
+const userHelper = new UserHelper();
 
 class ChangeEmailOrPasswordToken {
   static async execute(
@@ -17,7 +17,7 @@ class ChangeEmailOrPasswordToken {
     newData: UserBasicsPassword,
     token?: string,
   ): Promise<MessageOnly | null> {
-    const user = await uh.findByIdPassword(userId);
+    const user = await userHelper.findByIdPassword(userId);
 
     if (!user) {
       throw new NotFound("Usuário não encontrado.");
@@ -26,7 +26,7 @@ class ChangeEmailOrPasswordToken {
       throw new NotFound("Token não enviado");
     }
 
-    const tokenId = await uct.findOne(userId, token);
+    const tokenId = await userChangeToken.findOne(userId, token);
 
     let updateData;
 
@@ -51,7 +51,7 @@ class ChangeEmailOrPasswordToken {
       throw new BadRequest("Esse campo não está aberto para mudanças.");
     }
 
-    const result = await ur.wasteToken(updateData, userId, tokenId);
+    const result = await userRepo.wasteToken(updateData, userId, tokenId);
 
     return result;
   }

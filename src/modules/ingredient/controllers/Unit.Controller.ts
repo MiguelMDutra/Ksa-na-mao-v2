@@ -4,9 +4,9 @@ import GetUnits from "../useCases/units/GetUnit";
 import CreateUnit from "../useCases/units/CreateUnit";
 import UpdateUnit from "../useCases/units/UpdateUnit";
 import getParamNumber from "@src/helpers/getParamNumber";
-const gu = new GetUnits();
-const cu = new CreateUnit();
-const uu = new UpdateUnit();
+const getUnits = new GetUnits();
+const createUnit = new CreateUnit();
+const updateUnit = new UpdateUnit();
 
 class UnitController {
   async getUnits(
@@ -17,7 +17,7 @@ class UnitController {
     try {
       const { id, name, abbreviation, type } = req.query;
       const where = createWhere({ id, name, abbreviation, type });
-      const response = await gu.execute(where);
+      const response = await getUnits.execute(where);
       res.status(200).json(response);
     } catch (error) {
       next(error);
@@ -31,7 +31,7 @@ class UnitController {
   ): Promise<void> {
     try {
       const data = req.body;
-      const response = await cu.execute(data);
+      const response = await createUnit.execute(data);
       res.status(201).json(response);
     } catch (error) {
       next(error);
@@ -46,7 +46,7 @@ class UnitController {
     try {
       const { unitId } = req.params;
       const data = req.body;
-      const response = await uu.execute(data, getParamNumber(unitId));
+      const response = await updateUnit.execute(data, getParamNumber(unitId));
       res.status(200).json(response);
     } catch (error) {
       next(error);

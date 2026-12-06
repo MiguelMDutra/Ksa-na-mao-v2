@@ -11,7 +11,7 @@ const sequelize = models.sequelize;
 const userModel = models.user;
 const userChangeTokenModel = models.userChangeToken;
 
-class UserRepo {
+class UserRepository {
   async signUp(userData: SignUpData): Promise<UserBasics | null> {
     return await sequelize.transaction(async (t) => {
       const [user, created] = await userModel.findOrCreate({
@@ -103,4 +103,4 @@ class UserRepo {
   }
 }
 
-export default UserRepo;
+export default UserRepository;

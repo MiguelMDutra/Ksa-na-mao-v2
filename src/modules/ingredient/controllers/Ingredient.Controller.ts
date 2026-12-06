@@ -3,10 +3,10 @@ import GetMyIngredients from "../useCases/ingredients/GetMyIngredients";
 import GetAllIngredients from "../useCases/ingredients/GetAllIngredients";
 import CreateIngredient from "../useCases/ingredients/CreateIngredient";
 import UpdateIngredient from "../useCases/ingredients/UpdateIngredient";
-const gmi = new GetMyIngredients();
-const gai = new GetAllIngredients();
-const ci = new CreateIngredient();
-const up = new UpdateIngredient();
+const getMyIngredients = new GetMyIngredients();
+const getAllIngredients = new GetAllIngredients();
+const createIngredient = new CreateIngredient();
+const updateIngredient = new UpdateIngredient();
 
 class IngredientController {
   async getMyIngredients(
@@ -32,7 +32,10 @@ class IngredientController {
           ? Number(offsetQuery)
           : 0;
 
-      const ingredient = await gmi.execute({ offset, limit }, userId);
+      const ingredient = await getMyIngredients.execute(
+        { offset, limit },
+        userId,
+      );
       res.status(200).json(ingredient);
     } catch (error) {
       next(error);
@@ -62,7 +65,10 @@ class IngredientController {
           ? Number(offsetQuery)
           : 0;
 
-      const ingredient = await gai.execute({ offset, limit }, userId);
+      const ingredient = await getAllIngredients.execute(
+        { offset, limit },
+        userId,
+      );
       res.status(200).json(ingredient);
     } catch (error) {
       next(error);
@@ -81,7 +87,7 @@ class IngredientController {
         userId,
         ...bodyData,
       };
-      const ingredient = await ci.execute(data);
+      const ingredient = await createIngredient.execute(data);
       res.status(201).json(ingredient);
     } catch (error) {
       next(error);
@@ -97,7 +103,11 @@ class IngredientController {
       const { userId } = req.user!;
       const { id } = req.params;
       const data = req.body;
-      const ingredient = await up.execute(data, Number(id), userId);
+      const ingredient = await updateIngredient.execute(
+        data,
+        Number(id),
+        userId,
+      );
       res.status(200).json(ingredient);
     } catch (error) {
       next(error);

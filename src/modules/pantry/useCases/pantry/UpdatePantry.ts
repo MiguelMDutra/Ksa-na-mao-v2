@@ -8,8 +8,8 @@ import { MessageOnly } from "@src/core/types/auxiliary-types/responses/messageOn
 import PantryHelper from "../../repository/pantry/Pantry.HELPER";
 import PantryRepository from "../../repository/pantry/Pantry.repository";
 
-const pr = new PantryRepository();
-const ph = new PantryHelper();
+const pantryRepository = new PantryRepository();
+const pantryHelper = new PantryHelper();
 
 class UpdatePantry {
   async updateNamePantry(
@@ -25,20 +25,20 @@ class UpdatePantry {
       throw new BadRequest("Você precisa informar um nome válido.");
     }
 
-    const pantryExists = await ph.pantryExists(id);
+    const pantryExists = await pantryHelper.pantryExists(id);
     if (!pantryExists) throw new NotFound("Estoque perdido.");
 
-    const isOwner = await ph.isUserOwner(id, userId);
+    const isOwner = await pantryHelper.isUserOwner(id, userId);
     if (!isOwner) {
       throw new Forbidden("Você só pode atualizar as suas próprias coisas!");
     }
 
-    const isDuplicated = await ph.isDuplicated(userId, data.name);
+    const isDuplicated = await pantryHelper.isDuplicated(userId, data.name);
     if (isDuplicated) {
       throw new Conflict("Você já tem um estoque com esse nome.");
     }
 
-    const update = await pr.updatePantry(data, id);
+    const update = await pantryRepository.updatePantry(data, id);
     if (update) return { message: "Estoque atualizado com sucesso!" };
     else throw new AppError("O servidor não conseguiu acabar a atualização");
   }

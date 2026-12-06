@@ -59,6 +59,7 @@ class UserHelper {
     return {
       userId: user.userId,
       email: user.email,
+      role: user.role,
     };
   }
 }
