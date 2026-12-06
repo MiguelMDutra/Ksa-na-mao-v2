@@ -3,6 +3,7 @@ import {
   ShoppingListModel,
 } from "@src/core/types/shoppingList/ShoppingList.types";
 import models from "@src/database/models";
+import { Op } from "sequelize";
 
 const shoppingListModel = models.shoppingList;
 const pantryModel = models.pantry;
@@ -12,6 +13,7 @@ const pantryUserModel = models.pantryUser;
 class ShoppingListRepository {
   async getShoppingListDetailsById(
     shoppingListId: number,
+    userId: number,
   ): Promise<ShoppingListModel | null> {
     return await shoppingListModel.findByPk(shoppingListId, {
       include: [
@@ -24,6 +26,11 @@ class ShoppingListRepository {
               model: pantryUserModel,
               as: "memberships",
               attributes: ["userId"],
+              where: {
+                userId: {
+                  [Op.ne]: userId,
+                },
+              },
               include: [
                 {
                   model: userModel,

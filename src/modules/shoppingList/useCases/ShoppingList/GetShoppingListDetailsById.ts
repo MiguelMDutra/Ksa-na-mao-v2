@@ -16,8 +16,10 @@ class GetShoppingListDetailsById {
     if (!(await pantryUserRepository.isUserInPantry(userId, pantryId)))
       throw new Forbidden("Você não pode ver essa lista de compras!");
 
-    const response =
-      await shoppingListRepository.getShoppingListDetailsById(ShoppingListId);
+    const response = await shoppingListRepository.getShoppingListDetailsById(
+      ShoppingListId,
+      userId,
+    );
 
     if (response !== null) return response;
     throw new BadRequest("Essa lista de compras não existe!");
