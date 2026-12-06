@@ -26,9 +26,16 @@ class UpdateRecipe {
       category: data.category ? data.category : recipe!.category,
     };
 
-    const update = await recipeRepo.updateRecipe(updatedData, recipeId);
-    if (update > 0) return { message: "Receita atualizada com sucesso!" };
-    throw new BadRequest("Nada foi atualizado!");
+    if (
+      updatedData.title === recipe!.dataValues.title &&
+      updatedData.description === recipe!.dataValues.description &&
+      updatedData.isPublic === recipe!.dataValues.isPublic &&
+      updatedData.category === recipe!.dataValues.category
+    )
+      throw new BadRequest("Nada foi atualizado!");
+
+    await recipeRepo.updateRecipe(updatedData, recipeId);
+    return { message: "Receita atualizada com sucesso!" };
   }
 }
 
