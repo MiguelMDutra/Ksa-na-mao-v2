@@ -1,6 +1,7 @@
 import {
   ShoppingListCreate,
   ShoppingListModel,
+  ShoppingListUpdate,
 } from "@src/core/types/shoppingList/ShoppingList.types";
 import models from "@src/database/models";
 import { Op } from "sequelize";
@@ -50,6 +51,17 @@ class ShoppingListRepository {
     data: ShoppingListCreate,
   ): Promise<ShoppingListModel> {
     return await shoppingListModel.create({ data });
+  }
+
+  async updateShoppingList(
+    data: ShoppingListUpdate,
+    shoppingListId: number,
+  ): Promise<number> {
+    const [affectedCount] = await shoppingListModel.update(data, {
+      where: { shoppingListId },
+    });
+
+    return affectedCount;
   }
 }
 

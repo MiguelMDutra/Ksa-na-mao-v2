@@ -17,8 +17,7 @@ export interface ShoppingListCreate {
   pantryId: number;
 }
 
-export interface ShoppingListGet {
+export interface ShoppingListUpdate {
   shoppingListId: number;
   userId: number;
-  pantryId: number;
 }
