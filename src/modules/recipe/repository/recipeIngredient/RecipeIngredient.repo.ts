@@ -27,10 +27,12 @@ class RecipeIngredientRepo {
       include: [
         {
           model: unitModel,
+          as: "unitDetails",
           attributes: ["abbreviation"],
         },
         {
           model: ingredientModel,
+          as: "ingredient",
           attributes: ["name"],
         },
       ],
@@ -44,7 +46,7 @@ class RecipeIngredientRepo {
         unitId: data.unitId,
         ingredientId: data.ingredientId,
         quantity: data.quantity,
-        abbreviation: data.unit.abbreviation,
+        abbreviation: data.unitDetails.abbreviation,
         name: data.ingredient.name,
       };
     });

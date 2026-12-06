@@ -31,11 +31,14 @@ class MakeARecipe {
           pantryId,
         );
 
-        if (!userIngredients) missing.push(ingredient);
+        if (!userIngredients) {
+          missing.push(ingredient);
+          return;
+        }
 
         if (
           userIngredients &&
-          ingredient.quantity > userIngredients.currentQuantity
+          ingredient.quantity > userIngredients.dataValues.currentQuantity
         ) {
           const needs = ingredient.quantity - userIngredients.currentQuantity;
           ingredient.quantity = needs;
