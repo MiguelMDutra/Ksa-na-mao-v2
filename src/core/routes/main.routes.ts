@@ -6,6 +6,7 @@ import pantryIngredient from "@src/core/routes/pantry/pantryIngredient.routes";
 import units from "./ingredient/unit.routes";
 import recipeIngredient from "./recipe/recipeIngredient.routes";
 import recipe from "./recipe/recipe.routes";
+import shoppingList from "./ShoppingList/shoppingList.routes";
 
 function Routes(app: Express): void {
   app.use(express.json());
@@ -16,6 +17,7 @@ function Routes(app: Express): void {
   app.use(units);
   app.use(recipeIngredient);
   app.use(recipe);
+  app.use(shoppingList);
 }
 
 export default Routes;
