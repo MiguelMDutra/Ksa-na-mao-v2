@@ -1,8 +1,8 @@
 import { NextFunction, Request, Response } from "express";
-import createWhere from "../../../../helpers/createWhere";
-import GetUnits from "../../useCases/units/GetUnit";
-import CreateUnit from "../../useCases/units/CreateUnit";
-import UpdateUnit from "../../useCases/units/UpdateUnit";
+import createWhere from "../../../helpers/createWhere";
+import GetUnits from "../useCases/units/GetUnit";
+import CreateUnit from "../useCases/units/CreateUnit";
+import UpdateUnit from "../useCases/units/UpdateUnit";
 import getParamNumber from "@src/helpers/getParamNumber";
 const gu = new GetUnits();
 const cu = new CreateUnit();

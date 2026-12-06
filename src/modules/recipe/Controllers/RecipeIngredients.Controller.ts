@@ -1,8 +1,8 @@
 import { NextFunction, Request, Response } from "express";
-import CreateRecipeIngredient from "../../useCases/RecipeIngredient/CreateRecipeIngredient";
-import DeleteRecipeIngredient from "../../useCases/RecipeIngredient/DeleteRecipeIngredient";
-import GetRecipeIngredients from "../../useCases/RecipeIngredient/GetRecipeIngredients";
-import UpdateRecipeIngredient from "../../useCases/RecipeIngredient/UpdateRecipeIngredient";
+import CreateRecipeIngredient from "../useCases/RecipeIngredient/CreateRecipeIngredient";
+import DeleteRecipeIngredient from "../useCases/RecipeIngredient/DeleteRecipeIngredient";
+import GetRecipeIngredients from "../useCases/RecipeIngredient/GetRecipeIngredients";
+import UpdateRecipeIngredient from "../useCases/RecipeIngredient/UpdateRecipeIngredient";
 import getParamNumber from "@src/helpers/getParamNumber";
 const getRecipeIngredients = new GetRecipeIngredients();
 const createRecipeIngredient = new CreateRecipeIngredient();

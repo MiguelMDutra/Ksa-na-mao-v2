@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
-import CreatePantryIngredient from "../../useCases/pantryIngredient/CreatePantryIngredient";
-import UpdatePantryIngredient from "../../useCases/pantryIngredient/UpdatePantryIngredients";
-import GetPantryIngredients from "../../useCases/pantryIngredient/GetPantryIngredients";
+import CreatePantryIngredient from "../useCases/pantryIngredient/CreatePantryIngredient";
+import UpdatePantryIngredient from "../useCases/pantryIngredient/UpdatePantryIngredients";
+import GetPantryIngredients from "../useCases/pantryIngredient/GetPantryIngredients";
 import pagination from "@src/helpers/pagination";
 import getParamNumber from "@src/helpers/getParamNumber";
 import createWhere from "@src/helpers/createWhere";

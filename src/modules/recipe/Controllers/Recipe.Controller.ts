@@ -1,12 +1,12 @@
 import { NextFunction, Request, Response } from "express";
 
-import DeleteRecipe from "../../useCases/recipe/DeleteRecipe";
-import GetAllMyRecipes from "../../useCases/recipe/GetAllMyRecipes";
-import GetRecipes from "../../useCases/recipe/GetRecipes";
-import GetRecipesById from "../../useCases/recipe/GetRecipesById";
-import MakeARecipe from "../../useCases/recipe/MakeARecipe";
-import PostRecipe from "../../useCases/recipe/PostRecipe";
-import UpdateRecipe from "../../useCases/recipe/UpdateRecipe";
+import DeleteRecipe from "../useCases/recipe/DeleteRecipe";
+import GetAllMyRecipes from "../useCases/recipe/GetAllMyRecipes";
+import GetRecipes from "../useCases/recipe/GetRecipes";
+import GetRecipesById from "../useCases/recipe/GetRecipesById";
+import MakeARecipe from "../useCases/recipe/MakeARecipe";
+import PostRecipe from "../useCases/recipe/PostRecipe";
+import UpdateRecipe from "../useCases/recipe/UpdateRecipe";
 
 import getParamNumber from "@src/helpers/getParamNumber";
 import pagination from "@src/helpers/pagination";
