@@ -49,10 +49,6 @@ export default {
         type: DataTypes.DATE,
         allowNull: true,
       },
-      deletedAt: {
-        type: DataTypes.DATE,
-        allowNull: true,
-      },
     });
   },
 
