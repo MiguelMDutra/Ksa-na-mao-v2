@@ -1,11 +1,14 @@
+import NotFound from "@src/core/errors/NotFound.error";
 import RecipeRepo from "../../repository/recipe/Recipe.repo";
 import { RecipeModel } from "@src/core/types/recipe/Recipe.types";
 
 const rr = new RecipeRepo();
 
 class GetRecipesById {
-  async execute(recipeId: number): Promise<RecipeModel | null> {
-    return await rr.getRecipesById(recipeId);
+  async execute(recipeId: number): Promise<RecipeModel> {
+    const response = await rr.getRecipesById(recipeId);
+    if (response) return response;
+    throw new NotFound("Receita não encontrada.");
   }
 }
 
