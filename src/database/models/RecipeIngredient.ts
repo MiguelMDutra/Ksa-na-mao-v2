@@ -16,7 +16,7 @@ class RecipeIngredient extends Model {
       as: "recipe",
     });
     RecipeIngredient.belongsTo(models.unit, {
-      foreignKey: "unit",
+      foreignKey: "unitId",
       as: "unitDetails",
     });
     RecipeIngredient.belongsTo(models.ingredient, {

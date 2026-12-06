@@ -2,7 +2,7 @@ import { DataTypes, QueryInterface } from "sequelize";
 
 export default {
   async up(queryInterface: QueryInterface) {
-    await queryInterface.addColumn("RecipeIngredients", "updatedAt", {
+    await queryInterface.addColumn("RecipeIngredients", "deletedAt", {
       type: DataTypes.DATE,
       allowNull: false,
       defaultValue: DataTypes.NOW,
@@ -10,6 +10,6 @@ export default {
   },
 
   async down(queryInterface: QueryInterface) {
-    await queryInterface.removeColumn("RecipeIngredients", "updatedAt");
+    await queryInterface.removeColumn("RecipeIngredients", "deletedAt");
   },
 };
