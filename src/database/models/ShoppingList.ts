@@ -28,6 +28,22 @@ export default (sequelize: Sequelize) => {
         primaryKey: true,
         autoIncrement: true,
       },
+      name: {
+        type: DataTypes.STRING(100),
+        allowNull: false,
+        validate: {
+          len: {
+            args: [2, 100],
+            msg: "O nome da despensa precisa ter de 2 a 100 caracteres!",
+          },
+          notNull: {
+            msg: "O nome da despensa não pode ser nulo!",
+          },
+          notEmpty: {
+            msg: "O nome da despensa não pode ser vazio!",
+          },
+        },
+      },
       userId: {
         type: DataTypes.INTEGER,
         allowNull: false,
