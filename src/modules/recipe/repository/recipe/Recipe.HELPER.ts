@@ -17,6 +17,15 @@ class RecipeHelper {
       })) !== null
     );
   }
+
+  async recipeExists(recipeId: number): Promise<boolean> {
+    return (
+      (await recipeModel.findOne({
+        where: { recipeId },
+        attributes: ["recipeId"],
+      })) !== null
+    );
+  }
 }
 
 export default RecipeHelper;
