@@ -12,6 +12,7 @@ export class ShoppingListModel extends Model<
 }
 
 export interface ShoppingListCreate {
+  name: string;
   userId: number;
   pantryId: number;
 }

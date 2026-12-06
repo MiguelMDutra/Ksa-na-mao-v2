@@ -1,4 +1,7 @@
-import { ShoppingListModel } from "@src/core/types/shoppingList/ShoppingList.types";
+import {
+  ShoppingListCreate,
+  ShoppingListModel,
+} from "@src/core/types/shoppingList/ShoppingList.types";
 import models from "@src/database/models";
 
 const shoppingListModel = models.shoppingList;
@@ -34,6 +37,12 @@ class ShoppingListRepository {
         { model: userModel, as: "user", attributes: ["username", "name"] },
       ],
     });
+  }
+
+  async createShoppingList(
+    data: ShoppingListCreate,
+  ): Promise<ShoppingListModel> {
+    return await shoppingListModel.create({ data });
   }
 }
 
