@@ -18,7 +18,6 @@ export class RecipeModel extends Model<
 }
 
 export interface RecipeCreate {
-  userId: number;
   title: string;
   description?: string;
   recipeIngredients: RecipeIngredientsCreate[];

@@ -4,10 +4,12 @@ import { RecipeIngredientsUpdate } from "@src/core/types/recipe/RecipeIngredient
 import RecipeHelper from "../../repository/recipe/Recipe.HELPER";
 import RecipeIngredientHelper from "../../repository/recipeIngredient/RecipeIngredient.HELPER";
 import RecipeIngredientRepo from "../../repository/recipeIngredient/RecipeIngredient.repo";
+import UnitRepo from "@src/modules/ingredient/repository/units/Unit.repository";
 
 const rh = new RecipeHelper();
 const rih = new RecipeIngredientHelper();
 const rir = new RecipeIngredientRepo();
+const ur = new UnitRepo();
 
 class UpdateRecipeIngredient {
   async execute(
@@ -16,6 +18,9 @@ class UpdateRecipeIngredient {
     ingredientId: number,
     userId: number,
   ): Promise<boolean> {
+    if (!(await rh.recipeExists(recipeId)))
+      throw new BadRequest("Essa receita não existe.");
+
     if (data.quantity === null && data.unitId === null)
       throw new BadRequest("Os dois campos são nulos!");
 
@@ -33,6 +38,9 @@ class UpdateRecipeIngredient {
       ? data.quantity
       : ingredientInRecipe.quantity;
     const newUnitId = data.unitId ? data.unitId : ingredientInRecipe.unitId;
+
+    if ((await ur.getUnits({ unitId: newUnitId })).length === 0)
+      throw new BadRequest("Unidade não encontrada.");
 
     if (
       ingredientInRecipe.quantity === newQuantity &&

@@ -10,6 +10,8 @@ function ErrorHandler(
   // eslint-disable-next-line
   next: NextFunction,
 ): void {
+  console.log(err);
+  console.log("ERRO AQUI");
   if (err instanceof AppError) {
     res.status(err.status).json({ message: err.message });
   } else if (err instanceof ValidationError) {

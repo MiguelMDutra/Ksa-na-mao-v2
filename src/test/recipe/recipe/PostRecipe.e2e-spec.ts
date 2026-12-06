@@ -11,15 +11,19 @@ import createUnit from "@src/test/helper/createUnit";
 
 let token: string;
 
-describe("Create pantry", () => {
+describe("Create recipe", () => {
   before(async () => {
     await clearDatabase();
 
-    token = await createUser(app, {});
+    token = await createUser(app, { role: "admin" });
 
-    createUnit(app, token, {});
+    await createUnit(app, token, {});
 
-    createIngredient(app, {}, token);
+    await createIngredient(
+      app,
+      { userId: 1, name: "Arroz", type: "Solido", isPublic: true },
+      token,
+    );
   });
 
   const validData = {
@@ -30,16 +34,58 @@ describe("Create pantry", () => {
     category: "Jantar",
   } as RecipeCreate;
 
-  testeHelper(
-    "Should create a pantry successfully",
+  testHelper(
+    "Should create a recipe successfully",
     validData,
     () => token,
     201,
   );
 
+  test("Should throw BadRequest when recipe already exists", async () => {
+    const response = await request(app)
+      .post("/recipes")
+      .set("Authorization", `Bearer ${token}`)
+      .send(validData)
+      .expect(400);
+
+    assert.deepStrictEqual(response.body, {
+      message: "Você já tem uma receita com esse nome!",
+    });
+  });
+
+  test("Should throw error when ingredient does not exist", async () => {
+    const invalidData = {
+      ...validData,
+      title: "Receita inválida",
+      recipeIngredients: [{ unitId: 1, ingredientId: 999, quantity: 2 }],
+    };
+
+    const response = await request(app)
+      .post("/recipes")
+      .set("Authorization", `Bearer ${token}`)
+      .send(invalidData);
+
+    assert.notStrictEqual(response.status, 201);
+  });
+
+  test("Should throw error when unit does not exist", async () => {
+    const invalidData = {
+      ...validData,
+      title: "Receita sem unidade",
+      recipeIngredients: [{ unitId: 999, ingredientId: 1, quantity: 2 }],
+    };
+
+    const response = await request(app)
+      .post("/recipes")
+      .set("Authorization", `Bearer ${token}`)
+      .send(invalidData);
+
+    assert.notStrictEqual(response.status, 201);
+  });
+
   test("Should throw Unauthorized without token", async () => {
     const response = await request(app)
-      .post("/pantry")
+      .post("/recipes")
       .send(validData)
       .expect(401);
 
@@ -47,7 +93,7 @@ describe("Create pantry", () => {
   });
 });
 
-async function testeHelper(
+async function testHelper(
   title: string,
   data: RecipeCreate,
   token: () => string,

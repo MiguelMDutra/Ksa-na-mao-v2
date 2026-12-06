@@ -5,6 +5,7 @@ export default {
     await queryInterface.addColumn("Recipes", "deletedAt", {
       type: DataTypes.DATE,
       allowNull: true,
+      defaultValue: Date,
     });
   },
 

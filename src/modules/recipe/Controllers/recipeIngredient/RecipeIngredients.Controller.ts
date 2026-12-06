@@ -85,7 +85,7 @@ class RecipeIngredientController {
         ingredientId,
         userId,
       );
-      res.status(201).json("Ingrediente atualizado com sucesso!");
+      res.status(200).json("Ingrediente atualizado com sucesso!");
     } catch (error) {
       next(error);
     }
@@ -105,7 +105,7 @@ class RecipeIngredientController {
       const ingredientId = getParamNumber(ingredientIdParam);
 
       await deleteRecipeIngredient.execute(recipeId, ingredientId, userId);
-      res.status(201).json("Ingrediente apagado com sucesso.");
+      res.status(200).json("Ingrediente apagado com sucesso.");
     } catch (error) {
       next(error);
     }

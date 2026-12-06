@@ -13,7 +13,7 @@ export default async (
   const body = {
     name: name ?? "grama",
     abbreviation: abbreviation ?? "g",
-    type: type ?? "solido",
+    type: type ?? "Solido",
   };
 
   await request(app)
