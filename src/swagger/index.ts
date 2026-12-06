@@ -1,7 +1,7 @@
 import swaggerJsdoc from "swagger-jsdoc";
-import { userSwagger } from "@src/modules/users/swagger/userSwagger";
-import { pantrySwagger } from "@src/modules/pantry/swagger/pantrySwagger";
-import { pantryIngredientsSwagger } from "@src/modules/pantry/swagger/pantryIngredientsSwagger";
+import { userSwagger } from "@src/swagger/user-swagger/userSwagger";
+import { pantrySwagger } from "@src/swagger/pantry-swagger/pantrySwagger";
+import { pantryIngredientsSwagger } from "@src/swagger/pantry-swagger/pantryIngredientsSwagger";
 
 const options = {
   definition: {
