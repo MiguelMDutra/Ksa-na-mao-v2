@@ -1,6 +1,7 @@
 import { OffsetLimit } from "@src/core/types/auxiliary-types/options/pagination.types";
 import {
   ListItemCreate,
+  ListItemUpdate,
   ShoppingListItemModel,
 } from "@src/core/types/shoppingList/ShoppingListItem.types";
 import models from "@src/database/models";
@@ -66,6 +67,18 @@ class ShoppingListItemRepository {
         },
       ],
     });
+  }
+
+  async updateShoppingListItem(
+    data: ListItemUpdate,
+    pantryId: number,
+    t?: Transaction,
+  ): Promise<number> {
+    const [affectedCount] = await shoppingListItemModel.update(data, {
+      where: { pantryId, ingredientId: data.ingredientId },
+      transaction: t,
+    });
+    return affectedCount;
   }
 }
 

@@ -21,6 +21,12 @@ export interface ListItemCreate {
   unitId: number;
 }
 
+export interface ListItemUpdate {
+  ingredientId: number;
+  amount: number;
+  unitId: number;
+}
+
 export interface ListItemGet {
   shoppingListItemId: number;
   shoppingListId: number;
