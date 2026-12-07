@@ -1,8 +1,8 @@
 import AppError from "./AppError.error";
 
 class NotFound extends AppError {
-  constructor(message: string) {
-    super(message || "Recurso não encontrado", 404);
+  constructor(message: string, details?: unknown) {
+    super(message || "Recurso não encontrado", details, 404);
   }
 }
 
