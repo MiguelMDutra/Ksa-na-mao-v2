@@ -7,6 +7,7 @@ import models from "@src/database/models";
 import { Transaction } from "sequelize";
 
 const shoppingListItemModel = models.shoppingListItem;
+const ingredientModel = models.ingredient;
 
 class ShoppingListItemRepository {
   async createShoppingListItem(
@@ -38,6 +39,13 @@ class ShoppingListItemRepository {
       },
       offset: offsetLimit.offset,
       limit: offsetLimit.limit,
+      include: [
+        {
+          model: ingredientModel,
+          as: "ingredient",
+          attributes: ["name", "type"],
+        },
+      ],
     });
   }
 
@@ -50,6 +58,13 @@ class ShoppingListItemRepository {
         pantryId,
         ingredientId,
       },
+      include: [
+        {
+          model: ingredientModel,
+          as: "ingredient",
+          attributes: ["name", "type"],
+        },
+      ],
     });
   }
 }
