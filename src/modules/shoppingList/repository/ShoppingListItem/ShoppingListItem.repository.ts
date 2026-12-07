@@ -1,3 +1,4 @@
+import { OffsetLimit } from "@src/core/types/auxiliary-types/options/pagination.types";
 import {
   ListItemCreate,
   ShoppingListItemModel,
@@ -29,11 +30,14 @@ class ShoppingListItemRepository {
 
   async getAllShoppingListItems(
     pantryId: number,
+    offsetLimit: OffsetLimit,
   ): Promise<ShoppingListItemModel[]> {
     return await shoppingListItemModel.findAll({
       where: {
         pantryId,
       },
+      offset: offsetLimit.offset,
+      limit: offsetLimit.limit,
     });
   }
 
