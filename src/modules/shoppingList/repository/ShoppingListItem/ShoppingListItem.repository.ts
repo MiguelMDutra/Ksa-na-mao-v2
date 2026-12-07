@@ -26,6 +26,16 @@ class ShoppingListItemRepository {
       transaction: t,
     });
   }
+
+  async getAllShoppingListItems(
+    pantryId: number,
+  ): Promise<ShoppingListItemModel[]> {
+    return await shoppingListItemModel.findAll({
+      where: {
+        pantryId,
+      },
+    });
+  }
 }
 
 export default ShoppingListItemRepository;
