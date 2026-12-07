@@ -36,6 +36,18 @@ class ShoppingListItemRepository {
       },
     });
   }
+
+  async getShoppingListItem(
+    pantryId: number,
+    ingredientId: number,
+  ): Promise<ShoppingListItemModel | null> {
+    return await shoppingListItemModel.findOne({
+      where: {
+        pantryId,
+        ingredientId,
+      },
+    });
+  }
 }
 
 export default ShoppingListItemRepository;
