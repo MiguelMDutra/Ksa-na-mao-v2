@@ -18,6 +18,7 @@ export interface ListItemCreate {
   shoppingListId: number;
   ingredientId: number;
   amount: number;
+  unitId: number;
 }
 
 export interface ListItemGet {
