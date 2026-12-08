@@ -27,7 +27,7 @@ class PantryHelper {
 
   async howMany(userId: number): Promise<number> {
     const { count } = await pantryModel.findAndCountAll({
-      where: { ownerId: userId },
+      where: { ownerId: userId, deletedAt: null },
     });
 
     return count;
