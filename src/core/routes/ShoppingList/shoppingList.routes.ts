@@ -6,14 +6,14 @@ const shoppingListController = new ShoppingListController();
 const R = express.Router();
 
 R.get(
-  "/pantries/:pantryIdParam/shopping-lists/:shoppingListIdParam",
+  "/pantries/:pantryIdParam/shopping-lists",
   verify,
   (req: Request, res: Response, next: NextFunction) =>
     shoppingListController.getShoppingListDetailsById(req, res, next),
 );
 
 R.put(
-  "/pantries/:pantryIdParam/shopping-lists/:shoppingListIdParam",
+  "/pantries/:pantryIdParam/shopping-lists",
   verify,
   (req: Request, res: Response, next: NextFunction) =>
     shoppingListController.updateShoppingListDetailsById(req, res, next),

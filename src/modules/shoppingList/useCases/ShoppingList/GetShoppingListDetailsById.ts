@@ -8,16 +8,12 @@ const pantryUserRepository = new PantryUserRepository();
 const shoppingListRepository = new ShoppingListRepository();
 
 class GetShoppingListDetailsById {
-  async execute(
-    ShoppingListId: number,
-    pantryId: number,
-    userId: number,
-  ): Promise<ShoppingListModel> {
+  async execute(pantryId: number, userId: number): Promise<ShoppingListModel> {
     if (!(await pantryUserRepository.isUserInPantry(userId, pantryId)))
       throw new Forbidden("Você não pode ver essa lista de compras!");
 
     const response = await shoppingListRepository.getShoppingListDetailsById(
-      ShoppingListId,
+      pantryId,
       userId,
     );
 

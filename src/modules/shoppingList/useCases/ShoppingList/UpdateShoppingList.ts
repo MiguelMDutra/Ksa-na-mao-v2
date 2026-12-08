@@ -13,14 +13,13 @@ class UpdateShoppingListDetailsById {
     data: ShoppingListUpdate,
     userId: number,
     pantryId: number,
-    shoppingListId: number,
   ): Promise<MessageOnly> {
     if (!(await pantryHelper.isUserOwner(pantryId, userId)))
       throw new Forbidden("Você não pode editar essa lista de compras!");
 
     const response = await shoppingListRepository.updateShoppingList(
       data,
-      shoppingListId,
+      pantryId,
     );
 
     if (response !== 0) return { message: "Atualização feita com sucesso!" };

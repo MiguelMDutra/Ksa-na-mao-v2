@@ -13,11 +13,10 @@ class RecipeController {
     next: NextFunction,
   ): Promise<void> {
     try {
-      const { pantryIdParam, shoppingListIdParam } = req.params;
+      const { pantryIdParam } = req.params;
       const userId = req.user!.userId;
 
       const response = await getShoppingListDetailsById.execute(
-        getParamNumber(shoppingListIdParam),
         getParamNumber(pantryIdParam),
         userId,
       );
@@ -35,14 +34,13 @@ class RecipeController {
   ): Promise<void> {
     try {
       const data = req.body;
-      const { pantryIdParam, shoppingListIdParam } = req.params;
+      const { pantryIdParam } = req.params;
       const userId = req.user!.userId;
 
       const response = await updateShoppingListDetailsById.execute(
         data,
         userId,
         getParamNumber(pantryIdParam),
-        getParamNumber(shoppingListIdParam),
       );
 
       res.status(200).json(response);
