@@ -59,7 +59,7 @@ describe("Create pantry", () => {
     },
   );
 
-  for (let i = 1; i < 10; i++) {
+  for (let i = 1; i < 9; i++) {
     testeHelper(
       `Should create pantry ${i + 1} of 10`,
       { name: `Pantry ${i + 1}` } as PantryCreate,

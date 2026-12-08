@@ -12,15 +12,14 @@ class DeletePantry {
   async execute(id: number, userId: number): Promise<MessageOnly> {
     const howMany = await pantryHelper.howMany(userId);
 
-    const creatorId = await pantryHelper.isUserOwner(id, userId);
-
-    if (!creatorId)
-      throw new Forbidden("Você só pode apagar os seus estoques.");
-
     if (howMany === 1)
       throw new BadRequest(
         "Você só pode apagar um estoque se você participa de mais de um.",
       );
+
+    const creatorId = await pantryHelper.isUserOwner(id, userId);
+    if (!creatorId)
+      throw new Forbidden("Você só pode apagar os seus estoques.");
 
     const deleted = await pantryRepository.deletePantry(id);
     if (deleted) return { message: "Estoque apagado com sucesso!" };

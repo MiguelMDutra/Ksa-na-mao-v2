@@ -30,7 +30,7 @@ describe("Get my pantries", () => {
     () => token,
     0,
     200,
-    ["Estoque principal", "Estoque secundário"],
+    ["Estoque principal", "Estoque secundário", "Primeiro estoque!"],
   );
 
   testeHelper(
@@ -38,7 +38,7 @@ describe("Get my pantries", () => {
     () => secondToken,
     0,
     200,
-    ["Estoque de outro usuário"],
+    ["Estoque de outro usuário", "Primeiro estoque!"],
   );
 
   testeHelper("Should respect the limit parameter", () => token, 0, 200);
