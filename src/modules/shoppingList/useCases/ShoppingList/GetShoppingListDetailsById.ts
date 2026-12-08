@@ -2,7 +2,6 @@ import Forbidden from "@src/core/errors/Forbidden.error";
 import { ShoppingListModel } from "@src/core/types/shoppingList/ShoppingList.types";
 import PantryUserRepository from "@src/modules/pantry/repository/pantryUser/PantryUser.repository";
 import ShoppingListRepository from "../../repository/ShoppingList/ShoppingList.repository";
-import BadRequest from "@src/core/errors/BadRequest.error";
 
 const pantryUserRepository = new PantryUserRepository();
 const shoppingListRepository = new ShoppingListRepository();
@@ -17,8 +16,7 @@ class GetShoppingListDetailsById {
       userId,
     );
 
-    if (response !== null) return response;
-    throw new BadRequest("Essa lista de compras não existe!");
+    return response!;
   }
 }
 
