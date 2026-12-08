@@ -51,7 +51,16 @@ class ShoppingListRepository {
     data: ShoppingListCreate,
     t: Transaction,
   ): Promise<ShoppingListModel> {
-    return await shoppingListModel.create({ data }, { transaction: t });
+    return await shoppingListModel.create(
+      {
+        name: data.name,
+        userId: data.userId,
+        pantryId: data.pantryId,
+      },
+      {
+        transaction: t,
+      },
+    );
   }
 
   async updateShoppingList(

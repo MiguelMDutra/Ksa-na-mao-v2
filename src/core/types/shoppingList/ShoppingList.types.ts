@@ -5,6 +5,7 @@ export class ShoppingListModel extends Model<
   InferCreationAttributes<ShoppingListModel>
 > {
   declare shoppingListId: number;
+  declare pantryId: number;
   declare userId: number;
   declare name: string;
   declare createdAt: Date;
