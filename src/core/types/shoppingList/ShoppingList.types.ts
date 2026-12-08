@@ -9,6 +9,7 @@ export class ShoppingListModel extends Model<
   declare userId: number;
   declare name: string;
   declare createdAt: Date;
+  declare updatedAt: Date;
   declare deletedAt: Date;
 }
 

@@ -7,6 +7,7 @@ class ShoppingList extends Model {
   declare name: string;
   declare userId: number;
   declare createdAt: Date;
+  declare updatedAt: Date;
   declare deletedAt: Date;
 
   static associate(models: DatabaseModels) {
@@ -63,6 +64,10 @@ export default (sequelize: Sequelize) => {
         },
       },
       createdAt: {
+        type: DataTypes.DATE,
+        allowNull: true,
+      },
+      updatedAt: {
         type: DataTypes.DATE,
         allowNull: true,
       },

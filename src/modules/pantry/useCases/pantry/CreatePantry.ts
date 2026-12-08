@@ -50,7 +50,10 @@ class CreatePantry {
         pantryId: pantryId,
       };
 
-      shoppingListRepository.createShoppingList(dataShoppingList, transaction);
+      await shoppingListRepository.createShoppingList(
+        dataShoppingList,
+        transaction,
+      );
 
       return created;
     };
