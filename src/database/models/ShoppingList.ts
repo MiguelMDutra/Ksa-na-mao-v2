@@ -3,6 +3,7 @@ import type { DatabaseModels } from "./index";
 
 class ShoppingList extends Model {
   declare shoppingListId: number;
+  declare pantryId: number;
   declare name: string;
   declare userId: number;
   declare createdAt: Date;

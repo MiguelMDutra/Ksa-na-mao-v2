@@ -4,7 +4,7 @@ import {
   ShoppingListUpdate,
 } from "@src/core/types/shoppingList/ShoppingList.types";
 import models from "@src/database/models";
-import { Op } from "sequelize";
+import { Op, Transaction } from "sequelize";
 
 const shoppingListModel = models.shoppingList;
 const pantryModel = models.pantry;
@@ -49,8 +49,18 @@ class ShoppingListRepository {
 
   async createShoppingList(
     data: ShoppingListCreate,
+    t: Transaction,
   ): Promise<ShoppingListModel> {
-    return await shoppingListModel.create({ data });
+    return await shoppingListModel.create(
+      {
+        name: data.name,
+        userId: data.userId,
+        pantryId: data.pantryId,
+      },
+      {
+        transaction: t,
+      },
+    );
   }
 
   async updateShoppingList(
