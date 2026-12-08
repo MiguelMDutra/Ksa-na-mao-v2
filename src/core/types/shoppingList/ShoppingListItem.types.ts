@@ -19,6 +19,7 @@ export interface ListItemCreate {
   ingredientId: number;
   amount: number;
   unitId: number;
+  purchasedAt?: Date;
 }
 
 export interface ListItemUpdate {
