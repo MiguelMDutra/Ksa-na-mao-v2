@@ -80,6 +80,17 @@ class ShoppingListItemRepository {
     });
     return affectedCount;
   }
+
+  async deleteShoppingListItem(
+    ingredientId: number,
+    pantryId: number,
+    t?: Transaction,
+  ): Promise<number> {
+    return await shoppingListItemModel.destroy({
+      where: { pantryId, ingredientId },
+      transaction: t,
+    });
+  }
 }
 
 export default ShoppingListItemRepository;
