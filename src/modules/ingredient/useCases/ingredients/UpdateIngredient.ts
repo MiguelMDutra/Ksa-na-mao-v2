@@ -13,6 +13,7 @@ class UpdateIngredient {
     data: IngredientUpdate,
     id: number,
     userId: number,
+    role: string,
   ): Promise<object> {
     if (
       Object.keys(data).length === 0 ||
@@ -21,10 +22,16 @@ class UpdateIngredient {
       throw new BadRequest("Você precisa mudar algo para atualizar!");
     }
 
+    if (data.isPublic === true && role !== "admin")
+      throw new Forbidden(
+        "Você não pode alterar a visibilidade dos ingredientes!",
+      );
+
     const ingredient = await ingredientHelper.findUsersIngredient({
       userId: userId,
       ingredientId: id,
     });
+
     if (!ingredient)
       throw new Forbidden(
         "Você não tem permissão para atualizar esse ingrediente!",
@@ -54,8 +61,7 @@ class UpdateIngredient {
       userId: userId,
       ingredientId: id,
     });
-    if (response === 0)
-      throw new AppError("Nada foi atualizado... Erro no servidor!");
+    if (response === 0) throw new BadRequest("Nada foi atualizado.");
     else return { message: "Ingrediente atualizado com sucesso!" };
   }
 }
