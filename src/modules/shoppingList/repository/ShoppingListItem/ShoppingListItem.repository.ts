@@ -36,7 +36,7 @@ class ShoppingListItemRepository {
   ): Promise<ShoppingListItemModel[]> {
     return await shoppingListItemModel.findAll({
       where: {
-        pantryId,
+        shoppingListId: pantryId,
       },
       offset: offsetLimit.offset,
       limit: offsetLimit.limit,
