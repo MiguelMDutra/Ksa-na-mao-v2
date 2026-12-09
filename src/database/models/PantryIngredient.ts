@@ -78,6 +78,11 @@ export default (sequelize: Sequelize) => {
       modelName: "PantryIngredient",
       tableName: "PantryIngredients",
       paranoid: true,
+      scopes: {
+        all: {
+          paranoid: false,
+        },
+      },
     },
   );
   return PantryIngredient;
