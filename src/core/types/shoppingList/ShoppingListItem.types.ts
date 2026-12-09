@@ -28,6 +28,17 @@ export interface ListItemUpdate {
   unitId: number;
 }
 
+export interface ListItemBuy {
+  shoppingListId: number;
+  ingredientId: number;
+  amount: number;
+  quantity: number;
+  unitId: number;
+  minimumQuantity?: number;
+  expirationDate?: Date;
+  purchasedAt?: Date;
+}
+
 export interface ListItemGet {
   shoppingListItemId: number;
   shoppingListId: number;

@@ -45,7 +45,7 @@ class ShoppingListItemController {
     next: NextFunction,
   ): Promise<void> {
     try {
-      const data = req.body;
+      const { data } = req.body;
       const pantryId = getParamNumber(req.params.pantryIdParam);
       const userId = req.user!.userId;
 
