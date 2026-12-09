@@ -65,6 +65,7 @@ class UpdateShoppingListItem {
               await shoppingListItemRepository.getShoppingListItem(
                 pantryId,
                 ingredient.ingredientId,
+                t,
               );
 
             if (!updatedItem) {

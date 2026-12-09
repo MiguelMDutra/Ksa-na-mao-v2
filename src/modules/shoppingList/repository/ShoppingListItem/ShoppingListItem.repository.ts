@@ -53,6 +53,7 @@ class ShoppingListItemRepository {
   async getShoppingListItem(
     pantryId: number,
     ingredientId: number,
+    t?: Transaction,
   ): Promise<ShoppingListItemModel | null> {
     return await shoppingListItemModel.findOne({
       where: {
@@ -66,6 +67,7 @@ class ShoppingListItemRepository {
           attributes: ["name", "type"],
         },
       ],
+      transaction: t,
     });
   }
 
@@ -75,7 +77,7 @@ class ShoppingListItemRepository {
     t?: Transaction,
   ): Promise<number> {
     const [affectedCount] = await shoppingListItemModel.update(data, {
-      where: { pantryId, ingredientId: data.ingredientId },
+      where: { shoppingListId: pantryId, ingredientId: data.ingredientId },
       transaction: t,
     });
     return affectedCount;
