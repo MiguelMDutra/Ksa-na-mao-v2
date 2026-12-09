@@ -1,4 +1,5 @@
 import Forbidden from "@src/core/errors/Forbidden.error";
+import NotFound from "@src/core/errors/NotFound.error";
 import {
   ListItemCreate,
   ShoppingListItemModel,
@@ -6,11 +7,13 @@ import {
 import PantryUserRepository from "@src/modules/pantry/repository/pantryUser/PantryUser.repository";
 import IngredientHelper from "@src/modules/ingredient/repository/ingredients/Ingredients.HELPER";
 import ShoppingListItemRepository from "../../repository/ShoppingListItem/ShoppingListItem.repository";
+import UnitRepository from "@src/modules/ingredient/repository/units/Unit.repository";
 import models from "@src/database/models";
 
 const pantryUserRepository = new PantryUserRepository();
 const ingredientHelper = new IngredientHelper();
 const shoppingListItemRepository = new ShoppingListItemRepository();
+const unitRepository = new UnitRepository();
 const sequelize = models.sequelize;
 
 class CreateShoppingListItem {
@@ -30,6 +33,13 @@ class CreateShoppingListItem {
             ingredient.ingredientId,
             userId,
           );
+
+          if (
+            (await unitRepository.getUnits({ unitId: ingredient.unitId }))
+              .length === 0
+          ) {
+            throw new NotFound("Essa unidade não parece existir.");
+          }
 
           const [listItem, created] =
             await shoppingListItemRepository.createShoppingListItem(
