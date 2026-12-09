@@ -56,7 +56,7 @@ class ShoppingListItemRepository {
   ): Promise<ShoppingListItemModel | null> {
     return await shoppingListItemModel.findOne({
       where: {
-        pantryId,
+        shoppingListId: pantryId,
         ingredientId,
       },
       include: [
