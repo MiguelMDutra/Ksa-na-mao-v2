@@ -13,7 +13,7 @@ describe("Create ingredient", () => {
   before(async () => {
     await clearDatabase();
 
-    token1 = await createUser(app, {});
+    token1 = await createUser(app, { role: "admin" });
     token2 = await createUser(app, {
       username: String(Date.now()),
       email: "emailemail@gmail.com",
@@ -48,8 +48,21 @@ describe("Create ingredient", () => {
       userId: 2,
       name: "Arroz",
       type: "Solido",
+      isPublic: false,
+    },
+  );
+
+  testHelper(
+    "Ingredient shouldn`t be private",
+    () => token2,
+    201,
+    {
+      userId: 2,
+      name: "Feijao",
+      type: "Solido",
       isPublic: true,
     },
+    false,
   );
 
   testHelper("Reject request without authentication token", () => "", 401, {
@@ -65,6 +78,7 @@ function testHelper(
   getToken: () => string,
   expectedStatus: number,
   body: IngredientCreate,
+  isPublic?: boolean,
 ): void {
   test(title, async () => {
     const token = getToken();
@@ -80,7 +94,7 @@ function testHelper(
     if (expectedStatus === 201) {
       assert.strictEqual(response.body.name, body.name);
       assert.strictEqual(response.body.type, body.type);
-      assert.strictEqual(response.body.isPublic, body.isPublic);
+      assert.strictEqual(response.body.isPublic, isPublic ?? body.isPublic);
     }
   });
 }

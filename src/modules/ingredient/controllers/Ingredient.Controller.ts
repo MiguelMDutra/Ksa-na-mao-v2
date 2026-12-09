@@ -82,12 +82,13 @@ class IngredientController {
   ): Promise<void> {
     try {
       const userId = req.user!.userId;
+      const userRole = req.user!.role;
       const bodyData = req.body;
       const data = {
         userId,
         ...bodyData,
       };
-      const ingredient = await createIngredient.execute(data);
+      const ingredient = await createIngredient.execute(data, userRole);
       res.status(201).json(ingredient);
     } catch (error) {
       next(error);
