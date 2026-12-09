@@ -19,8 +19,8 @@ class DeleteShoppingListItem {
       throw new Forbidden("Você não pode ver essa lista de compras!");
     }
 
-    const response = sequelize.transaction(async (t) => {
-      await Promise.all(
+    const response = await sequelize.transaction(async (t) => {
+      return await Promise.all(
         ingredientIds.map(async (ingredientId) => {
           const response = await shoppingListItemRepository.getShoppingListItem(
             pantryId,
@@ -28,7 +28,7 @@ class DeleteShoppingListItem {
           );
 
           if (response) {
-            return shoppingListItemRepository.deleteShoppingListItem(
+            return await shoppingListItemRepository.deleteShoppingListItem(
               response.ingredientId,
               pantryId,
               t,
@@ -38,8 +38,10 @@ class DeleteShoppingListItem {
       );
     });
 
-    if (response !== undefined)
-      return { message: "Os items foram removidos com sucesso." };
+    for (const deleted in response) {
+      if (deleted !== undefined && deleted && parseInt(deleted, 10) > 0)
+        return { message: "Os items foram removidos com sucesso." };
+    }
     throw new BadRequest("Nada foi excluído. ");
   }
 }

@@ -89,7 +89,7 @@ class ShoppingListItemRepository {
     t?: Transaction,
   ): Promise<number> {
     return await shoppingListItemModel.destroy({
-      where: { pantryId, ingredientId },
+      where: { shoppingListId: pantryId, ingredientId },
       transaction: t,
     });
   }
