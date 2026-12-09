@@ -22,6 +22,17 @@ class PantryIngredientRepository {
     return response;
   }
 
+  async getPantryIngredientById(
+    pantryId: number,
+    ingredientId: number,
+    scope?: string,
+  ): Promise<PantryIngredientModel[]> {
+    const response = await pantryIngredientModel.scope(scope).findAll({
+      where: { pantryId, ingredientId },
+    });
+    return response;
+  }
+
   async createPantryIngredient(
     ingredient: PantryIngredientCreate,
     pantryId: number,
