@@ -5,7 +5,7 @@ import assert from "node:assert";
 import app from "@src/app";
 import { clearDatabase } from "@src/test/helper/clearDataBase";
 import createUser from "@src/test/helper/createUser";
-import createPantry from "../helper/createPantry";
+import createPantry from "../../helper/createPantry";
 
 let token: string;
 let token2: string;

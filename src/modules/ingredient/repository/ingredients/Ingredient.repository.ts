@@ -1,4 +1,3 @@
-import Conflict from "@src/core/errors/Conflict.error";
 import { OffsetLimit } from "@src/core/types/auxiliary-types/options/pagination.types";
 import {
   IngredientUpdate,
@@ -34,7 +33,9 @@ class IngredientRepository {
     return ingredients;
   }
 
-  async createIngredient(data: IngredientCreate): Promise<IngredientModel> {
+  async createIngredient(
+    data: IngredientCreate,
+  ): Promise<[IngredientModel, boolean]> {
     const [ingredient, created] = await ingredientModel.findOrCreate({
       where: { name: data.name, userId: data.userId },
       defaults: {
@@ -45,10 +46,7 @@ class IngredientRepository {
       },
     });
 
-    if (!created)
-      throw new Conflict("Você já tem um ingrediente com esse nome");
-
-    return ingredient;
+    return [ingredient, created];
   }
 
   async update(data: IngredientUpdate, where: WhereOptions): Promise<number> {

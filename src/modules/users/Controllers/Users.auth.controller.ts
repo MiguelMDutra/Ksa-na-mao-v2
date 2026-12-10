@@ -10,7 +10,7 @@ class UserController {
     try {
       const signUpData = req.body;
       const token = await signUp.execute(signUpData);
-      res.status(201).json({ token: token });
+      res.status(201).json({ token });
     } catch (error) {
       next(error);
     }
@@ -20,7 +20,7 @@ class UserController {
     try {
       const loginData = req.body;
       const token = await login.execute(loginData);
-      res.status(200).json({ token: token });
+      res.status(200).json({ token });
     } catch (error) {
       next(error);
     }

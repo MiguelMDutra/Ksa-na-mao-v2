@@ -8,6 +8,7 @@ import {
 import models from "@src/database/models";
 import { Transaction, WhereOptions } from "sequelize";
 const pantryIngredientModel = models.pantryIngredient;
+const ingredientModel = models.ingredient;
 
 class PantryIngredientRepository {
   async getPantryIngredients(
@@ -18,6 +19,24 @@ class PantryIngredientRepository {
       where: where,
       offset,
       limit,
+      include: [
+        {
+          model: ingredientModel,
+          as: "ingredient",
+          attributes: ["name", "type"],
+        },
+      ],
+    });
+    return response;
+  }
+
+  async getPantryIngredientById(
+    pantryId: number,
+    ingredientId: number,
+    scope?: string,
+  ): Promise<PantryIngredientModel[]> {
+    const response = await pantryIngredientModel.scope(scope).findAll({
+      where: { pantryId, ingredientId },
     });
     return response;
   }

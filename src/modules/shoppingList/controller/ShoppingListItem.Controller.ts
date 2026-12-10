@@ -7,6 +7,7 @@ import DeleteShoppingListItem from "../useCases/ShoppingListItem/DeleteShoppingL
 import GetAllShoppingListItems from "../useCases/ShoppingListItem/GetAllShoppingListItems";
 import GetShoppingListItem from "../useCases/ShoppingListItem/GetShoppingListItem";
 import UpdateShoppingListItem from "../useCases/ShoppingListItem/UpdateShoppingListItems";
+import pagination from "@src/helpers/pagination";
 
 const buyShoppingListItem = new BuyShoppingListItem();
 const createShoppingListItem = new CreateShoppingListItem();
@@ -44,7 +45,7 @@ class ShoppingListItemController {
     next: NextFunction,
   ): Promise<void> {
     try {
-      const data = req.body;
+      const { data } = req.body;
       const pantryId = getParamNumber(req.params.pantryIdParam);
       const userId = req.user!.userId;
 
@@ -66,15 +67,16 @@ class ShoppingListItemController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const { page, limit } = req.query;
       const pantryId = getParamNumber(req.params.pantryIdParam);
       const userId = req.user!.userId;
 
-      const offset = Number(req.query.offset) || 0;
-      const limit = Number(req.query.limit) || 10;
+      const limitQuery = getParamNumber(limit, 20);
+      const offset = pagination(getParamNumber(page, 1), limitQuery);
 
       const response = await getAllShoppingListItems.execute(pantryId, userId, {
         offset,
-        limit,
+        limit: limitQuery,
       });
 
       res.status(200).json(response);

@@ -54,7 +54,7 @@ class PantryIngredientController {
 
   async create(req: Request, res: Response): Promise<void> {
     const { pantryId } = req.params;
-    const { ingredients } = req.body;
+    const ingredients = req.body;
     const { userId } = req.user!;
 
     await createPantryIngredient.execute(
@@ -69,19 +69,19 @@ class PantryIngredientController {
   }
 
   async update(req: Request, res: Response): Promise<void> {
-    const { pantryId, ingredientId } = req.params;
-    const { data } = req.body;
+    const { pantryId } = req.params;
+    const data = req.body;
     const { userId } = req.user!;
 
-    await updatePantryIngredient.execute(
+    const response = await updatePantryIngredient.execute(
       data,
       getParamNumber(pantryId),
-      getParamNumber(ingredientId),
       userId,
     );
 
     res.status(200).json({
       message: "Ingredientes atualizados com sucesso!",
+      data: response,
     });
   }
 }

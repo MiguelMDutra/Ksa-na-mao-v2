@@ -4,7 +4,7 @@ import NotFound from "@src/core/errors/NotFound.error";
 import UserRepo from "@modules/users/repository/User.repository";
 import UserHelper from "../../repository/User.HELPER";
 import UserChangeToken from "@src/modules/userChangeTokens/repository/UserChangeToken.repository";
-import { UserBasicsPassword } from "@src/core/types/user/User.types";
+import { UserUpdatePasswordOrEmail } from "@src/core/types/user/User.types";
 import { MessageOnly } from "@src/core/types/auxiliary-types/responses/messageOnly";
 
 const userChangeToken = new UserChangeToken();
@@ -12,12 +12,12 @@ const userRepo = new UserRepo();
 const userHelper = new UserHelper();
 
 class ChangeEmailOrPasswordToken {
-  static async execute(
+  async execute(
     userId: number,
-    newData: UserBasicsPassword,
+    newData: UserUpdatePasswordOrEmail,
     token?: string,
   ): Promise<MessageOnly | null> {
-    const user = await userHelper.findByIdPassword(userId);
+    const user = await userHelper.findByEmailPassword({ userId });
 
     if (!user) {
       throw new NotFound("Usuário não encontrado.");
@@ -53,7 +53,11 @@ class ChangeEmailOrPasswordToken {
 
     const result = await userRepo.wasteToken(updateData, userId, tokenId);
 
-    return result;
+    if (result)
+      return {
+        message: "Conta atualizada com sucesso!",
+      };
+    return null;
   }
 }
 

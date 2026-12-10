@@ -1,13 +1,18 @@
 import BadRequest from "@src/core/errors/BadRequest.error";
 import Forbidden from "@src/core/errors/Forbidden.error";
-import { PantryIngredientCreate } from "@src/core/types/pantry/PantryIngredients/PantryIngredient.types";
+import {
+  PantryIngredientCreate,
+  PantryIngredientModel,
+} from "@src/core/types/pantry/PantryIngredients/PantryIngredient.types";
 import { Transaction } from "sequelize";
 import models from "@src/database/models";
 import PantryIngredientRepository from "../../repository/pantryIngredient/PantryIngredient.repository";
-import PantryHelper from "../../repository/pantry/Pantry.HELPER";
-const ph = new PantryHelper();
+import PantryUserRepository from "../../repository/pantryUser/PantryUser.repository";
+import IngredientHelper from "@src/modules/ingredient/repository/ingredients/Ingredients.HELPER";
 
-const pir = new PantryIngredientRepository();
+const pantryIngredientRepository = new PantryIngredientRepository();
+const pantryUserRepository = new PantryUserRepository();
+const ingredientHelper = new IngredientHelper();
 const sequelize = models.sequelize;
 
 class CreatePantryIngredient {
@@ -15,30 +20,46 @@ class CreatePantryIngredient {
     pantryId: number,
     ingredients: PantryIngredientCreate[],
     userId: number,
-  ): Promise<void> {
-    if (ingredients === null) {
+    t?: Transaction,
+  ): Promise<PantryIngredientModel[]> {
+    if (!ingredients || ingredients.length === 0) {
       throw new BadRequest("Selecione um ingrediente.");
     }
 
-    if (!(await ph.isUserOwner(pantryId, userId))) {
-      throw new Forbidden();
+    if (!(await pantryUserRepository.isUserInPantry(userId, pantryId))) {
+      throw new Forbidden("Você não está nesse estoque.");
     }
 
-    await sequelize.transaction(async (t: Transaction) => {
-      await Promise.all(
+    if (t) {
+      return await execute(t);
+    }
+    return sequelize.transaction(async (t: Transaction) => {
+      return await execute(t);
+    });
+
+    async function execute(t?: Transaction): Promise<PantryIngredientModel[]> {
+      return await Promise.all(
         ingredients.map(async (ingredient) => {
-          const [pantryIngredient, created] = await pir.createPantryIngredient(
-            ingredient,
-            pantryId,
-            t,
+          await ingredientHelper.getAccessibleIngredient(
+            ingredient.ingredientId,
+            userId,
           );
 
-          if (!created) {
-            pantryIngredient.currentQuantity += ingredient.currentQuantity;
+          const [pantryIngredient, created] =
+            await pantryIngredientRepository.createPantryIngredient(
+              ingredient,
+              pantryId,
+              t,
+            );
 
-            await pir.addQuantity(
+          if (!created) {
+            const currentQuantity = ingredient.currentQuantity
+              ? ingredient.currentQuantity
+              : 0;
+
+            await pantryIngredientRepository.addQuantity(
               pantryIngredient,
-              ingredient.currentQuantity,
+              currentQuantity,
               t,
             );
           }
@@ -46,7 +67,7 @@ class CreatePantryIngredient {
           return pantryIngredient;
         }),
       );
-    });
+    }
   }
 }
 

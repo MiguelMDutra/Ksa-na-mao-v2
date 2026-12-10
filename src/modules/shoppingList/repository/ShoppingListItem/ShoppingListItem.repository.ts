@@ -36,7 +36,7 @@ class ShoppingListItemRepository {
   ): Promise<ShoppingListItemModel[]> {
     return await shoppingListItemModel.findAll({
       where: {
-        pantryId,
+        shoppingListId: pantryId,
       },
       offset: offsetLimit.offset,
       limit: offsetLimit.limit,
@@ -53,10 +53,11 @@ class ShoppingListItemRepository {
   async getShoppingListItem(
     pantryId: number,
     ingredientId: number,
+    t?: Transaction,
   ): Promise<ShoppingListItemModel | null> {
     return await shoppingListItemModel.findOne({
       where: {
-        pantryId,
+        shoppingListId: pantryId,
         ingredientId,
       },
       include: [
@@ -66,6 +67,7 @@ class ShoppingListItemRepository {
           attributes: ["name", "type"],
         },
       ],
+      transaction: t,
     });
   }
 
@@ -75,7 +77,7 @@ class ShoppingListItemRepository {
     t?: Transaction,
   ): Promise<number> {
     const [affectedCount] = await shoppingListItemModel.update(data, {
-      where: { pantryId, ingredientId: data.ingredientId },
+      where: { shoppingListId: pantryId, ingredientId: data.ingredientId },
       transaction: t,
     });
     return affectedCount;
@@ -87,7 +89,7 @@ class ShoppingListItemRepository {
     t?: Transaction,
   ): Promise<number> {
     return await shoppingListItemModel.destroy({
-      where: { pantryId, ingredientId },
+      where: { shoppingListId: pantryId, ingredientId },
       transaction: t,
     });
   }

@@ -1,60 +1,78 @@
 import models from "@models";
-import NotFound from "@src/core/errors/NotFound.error";
-import { MessageOnly } from "@src/core/types/auxiliary-types/responses/messageOnly";
 import {
-  SignUpData,
-  UserBasics,
-  UserUpdate,
-} from "@src/core/types/user/User.types";
-import CreatePantry from "@src/modules/pantry/useCases/pantry/CreatePantry";
+  UserCreatedResponse,
+  UserGetByIdResponse,
+  UserGetSearchResponse,
+} from "@src/core/types/user/user.responses";
+import { UserCreate, UserUpdateDefault } from "@src/core/types/user/User.types";
+import { Op, Transaction } from "sequelize";
 
-const createPantry = new CreatePantry();
 const sequelize = models.sequelize;
 const userModel = models.user;
 const userChangeTokenModel = models.userChangeToken;
 
 class UserRepository {
-  async signUp(userData: SignUpData): Promise<UserBasics | null> {
-    return await sequelize.transaction(async (t) => {
-      const [user, created] = await userModel.findOrCreate({
-        where: {
-          email: userData.email,
-        },
-        defaults: {
-          email: userData.email,
-          password: userData.password,
-          username: userData.username,
-          role: userData.role,
-        },
-        transaction: t,
-      });
-
-      const data = {
-        ownerId: user.userId,
-        name: "Primeiro estoque!",
-      };
-
-      await createPantry.execute(data, t);
-
-      if (created) {
-        return {
-          userId: user.userId,
-          email: user.email,
-          role: user.role,
-        };
-      } else return null;
+  async getUserSearch(username: string): Promise<UserGetSearchResponse[]> {
+    const users = await userModel.findAll({
+      where: { username: { [Op.like]: `%${username}%` } },
+      attributes: ["userId", "username", "pfp", "name"],
     });
+
+    return users;
   }
 
-  async updateAccount(userId: number, data: UserUpdate): Promise<boolean> {
+  async getUserById(userId: number): Promise<UserGetByIdResponse | null> {
+    const user = await userModel.findByPk(userId, {
+      attributes: ["userId", "username", "pfp", "name", "bio", "createdAt"],
+    });
+
+    if (!user) return null;
+
+    return {
+      userId: user.userId,
+      username: user.username,
+      pfp: user.pfp,
+      name: user.name,
+      bio: user.bio,
+      createdAt: user.createdAt,
+    };
+  }
+
+  async signUp(
+    userData: UserCreate,
+    t: Transaction,
+  ): Promise<UserCreatedResponse | null> {
+    const [user, created] = await userModel.findOrCreate({
+      where: {
+        email: userData.email,
+      },
+      defaults: {
+        email: userData.email,
+        password: userData.password,
+        username: userData.username,
+        role: userData.role,
+      },
+      transaction: t,
+    });
+
+    if (created) {
+      return {
+        userId: user.userId,
+        username: user.username,
+        role: user.role,
+        createdAt: user.createdAt,
+      };
+    } else return null;
+  }
+
+  async updateAccount(
+    userId: number,
+    data: UserUpdateDefault,
+  ): Promise<boolean> {
     const user = await userModel.findOne({ where: { userId } });
 
-    if (!user) {
-      throw new NotFound("Usuário não encontrado");
-    }
-
-    user.set(data);
-    await user.save();
+    user!.set(data);
+    await user!.save();
 
     return true;
   }
@@ -73,7 +91,7 @@ class UserRepository {
     updateData: { email?: string; password?: string },
     userId: number,
     tokenId: number,
-  ): Promise<MessageOnly | null> {
+  ): Promise<boolean> {
     return await sequelize.transaction(async (t) => {
       await userModel.update(updateData, {
         where: { userId: userId },
@@ -89,11 +107,7 @@ class UserRepository {
         },
       );
 
-      if (isUpdated[0] > 0)
-        return {
-          message: "Conta atualizada com sucesso!",
-        };
-      else return null;
+      return isUpdated[0] > 0;
     });
   }
 

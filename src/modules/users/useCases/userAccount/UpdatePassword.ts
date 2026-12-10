@@ -1,19 +1,18 @@
 import BadRequest from "@src/core/errors/BadRequest.error";
 import Forbidden from "@src/core/errors/Forbidden.error";
-import bcrypt from "bcrypt";
-import UserRepo from "../../repository/User.repository";
-import UserHelper from "../../repository/User.HELPER";
 import Conflict from "@src/core/errors/Conflict.error";
+import bcrypt from "bcrypt";
+import { UserUpdatePassword } from "@src/core/types/user/User.types";
+import UserRepository from "../../repository/User.repository";
+import UserHelper from "../../repository/User.HELPER";
 import { MessageOnly } from "@src/core/types/auxiliary-types/responses/messageOnly";
-const userRepo = new UserRepo();
+
+const userRepository = new UserRepository();
 const userHelper = new UserHelper();
 
 class UpdatePassword {
-  static async execute(
-    data: {
-      password: string;
-      newPassword: string;
-    },
+  async execute(
+    data: UserUpdatePassword,
     userId: number,
   ): Promise<MessageOnly> {
     if (
@@ -25,25 +24,22 @@ class UpdatePassword {
     ) {
       throw new BadRequest("Informe a senha atual e a nova senha.");
     }
-    const user = await userHelper.findByIdPassword(userId);
+    const user = await userHelper.findByEmailPassword({ userId });
 
     const isTheSamePassword = await bcrypt.compare(
       data.newPassword,
       user.password,
     );
 
-    if (!isTheSamePassword) {
-      const isApproved = await bcrypt.compare(data.password, user.password);
+    if (isTheSamePassword)
+      throw new Conflict("A senha é exatamente igual a sua original.");
 
-      if (!isApproved) {
-        throw new Forbidden("Senha incorreta!");
-      }
+    const isApproved = await bcrypt.compare(data.password, user.password);
+    if (!isApproved) throw new Forbidden("Senha incorreta!");
 
-      await userRepo.updatePassword(data.newPassword, userId);
+    await userRepository.updatePassword(data.newPassword, userId);
 
-      return { message: "Conta atualizada com sucesso!" };
-    }
-    throw new Conflict("A senha é exatamente igual a sua original.");
+    return { message: "Conta atualizada com sucesso!" };
   }
 }
 

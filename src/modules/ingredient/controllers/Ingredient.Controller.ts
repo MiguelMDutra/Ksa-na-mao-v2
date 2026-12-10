@@ -3,6 +3,7 @@ import GetMyIngredients from "../useCases/ingredients/GetMyIngredients";
 import GetAllIngredients from "../useCases/ingredients/GetAllIngredients";
 import CreateIngredient from "../useCases/ingredients/CreateIngredient";
 import UpdateIngredient from "../useCases/ingredients/UpdateIngredient";
+import getParamNumber from "@src/helpers/getParamNumber";
 const getMyIngredients = new GetMyIngredients();
 const getAllIngredients = new GetAllIngredients();
 const createIngredient = new CreateIngredient();
@@ -82,12 +83,13 @@ class IngredientController {
   ): Promise<void> {
     try {
       const userId = req.user!.userId;
+      const userRole = req.user!.role;
       const bodyData = req.body;
       const data = {
         userId,
         ...bodyData,
       };
-      const ingredient = await createIngredient.execute(data);
+      const ingredient = await createIngredient.execute(data, userRole);
       res.status(201).json(ingredient);
     } catch (error) {
       next(error);
@@ -100,13 +102,14 @@ class IngredientController {
     next: NextFunction,
   ): Promise<void> {
     try {
-      const { userId } = req.user!;
+      const { userId, role } = req.user!;
       const { id } = req.params;
       const data = req.body;
       const ingredient = await updateIngredient.execute(
         data,
-        Number(id),
+        getParamNumber(id),
         userId,
+        role,
       );
       res.status(200).json(ingredient);
     } catch (error) {
