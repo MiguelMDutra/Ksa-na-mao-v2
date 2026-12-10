@@ -1,6 +1,7 @@
 import { OffsetLimit } from "@src/core/types/auxiliary-types/options/pagination.types";
 import {
   PreparationRecordGet,
+  PreparationRecordsModel,
   PreparationRecordsUpdate,
 } from "@src/core/types/recipe/preparationRecords/PreparationRecords.types";
 import models from "@src/database/models";
@@ -61,6 +62,14 @@ class PreparationRecordsRepository {
         ],
       })
     )?.toJSON();
+  }
+
+  async createPreparationRecord(
+    servings: number,
+    userId: number,
+    recipeId: number,
+  ): Promise<PreparationRecordsModel> {
+    return await preparationRecordsModel.create({ servings, userId, recipeId });
   }
 
   async updatePreparationRecord(
