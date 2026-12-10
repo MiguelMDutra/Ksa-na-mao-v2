@@ -23,9 +23,8 @@ export interface PantryIngredientCreate {
 
 export interface PantryIngredientUpdate {
   id?: number;
-  pantryId: number;
   ingredientId: number;
-  currentQuantity: number;
-  minimumQuantity: number;
+  currentQuantity?: number;
+  minimumQuantity?: number;
   expirationDate?: Date;
 }
