@@ -19,7 +19,7 @@ class Recipe extends Model {
       foreignKey: "recipeId",
       as: "ingredients",
     });
-    Recipe.hasMany(models.preparationRequest, {
+    Recipe.hasMany(models.preparationRecords, {
       foreignKey: "recipeId",
       as: "linkedPreparationRequests",
     });

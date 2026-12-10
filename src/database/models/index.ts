@@ -27,7 +27,7 @@ import shoppingListModel from "./ShoppingList";
 import shoppingListItemModel from "./ShoppingListItem";
 import recipeModel from "./Recipe";
 import recipeIngredientModel from "./RecipeIngredient";
-import preparationRequestModel from "./PreparationRecords";
+import preparationRecordsModel from "./PreparationRecords";
 import commentModel from "./Comment";
 import likeModel from "./Like";
 import notificationModel from "./Notification";
@@ -46,7 +46,7 @@ const db = {
   shoppingListItem: shoppingListItemModel(sequelize),
   recipe: recipeModel(sequelize),
   recipeIngredient: recipeIngredientModel(sequelize),
-  preparationRequest: preparationRequestModel(sequelize),
+  preparationRecords: preparationRecordsModel(sequelize),
   comment: commentModel(sequelize),
   like: likeModel(sequelize),
   notification: notificationModel(sequelize),

@@ -73,7 +73,7 @@ class User extends Model {
     User.hasMany(models.recipe, { foreignKey: "userId", as: "recipes" });
 
     //PreparationRequest
-    User.hasMany(models.preparationRequest, {
+    User.hasMany(models.preparationRecords, {
       foreignKey: "userId",
       as: "preparationRequests",
     });
