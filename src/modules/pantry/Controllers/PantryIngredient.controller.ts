@@ -54,7 +54,7 @@ class PantryIngredientController {
 
   async create(req: Request, res: Response): Promise<void> {
     const { pantryId } = req.params;
-    const { ingredients } = req.body;
+    const ingredients = req.body;
     const { userId } = req.user!;
 
     await createPantryIngredient.execute(

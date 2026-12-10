@@ -22,12 +22,12 @@ class CreatePantryIngredient {
     userId: number,
     t?: Transaction,
   ): Promise<PantryIngredientModel[]> {
-    if (ingredients === null) {
+    if (!ingredients || ingredients.length === 0) {
       throw new BadRequest("Selecione um ingrediente.");
     }
 
     if (!(await pantryUserRepository.isUserInPantry(userId, pantryId))) {
-      throw new Forbidden();
+      throw new Forbidden("Você não está nesse estoque.");
     }
 
     if (t) {
