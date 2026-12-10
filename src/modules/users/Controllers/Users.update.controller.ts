@@ -6,6 +6,11 @@ import UpdatePassword from "../useCases/userAccount/UpdatePassword";
 import DeactivateAccount from "../useCases/userAccount/DeactivateAccount";
 import DeactivateAccountAsAdmin from "../useCases/userAccount/DeactivateAccountAdmin";
 
+const updateAccount = new UpdateAccount();
+const sendEmail = new SendEmail();
+const changeEmailOrPasswordToken = new ChangeEmailOrPasswordToken();
+const updatePassword = new UpdatePassword();
+const deactivateAccount = new DeactivateAccount();
 const deactivateAccountAsAdmin = new DeactivateAccountAsAdmin();
 
 class UserUpdate {
@@ -16,9 +21,8 @@ class UserUpdate {
   ): Promise<void> {
     try {
       const updateData = req.body;
-      const user = req.user;
-      const { userId } = user!;
-      const response = await UpdateAccount.execute(updateData, userId);
+      const { userId } = req.user!;
+      const response = await updateAccount.execute(updateData, userId);
       res.status(200).json(response);
     } catch (error) {
       next(error);
@@ -32,9 +36,8 @@ class UserUpdate {
   ): Promise<void> {
     try {
       const data = req.body;
-      const user = req.user;
-      const { userId } = user!;
-      const response = await UpdatePassword.execute(data, userId);
+      const { userId } = req.user!;
+      const response = await updatePassword.execute(data, userId);
       res.status(200).json(response);
     } catch (error) {
       next(error);
@@ -64,9 +67,8 @@ class UserUpdate {
     type: string,
   ): Promise<void> {
     try {
-      const user = req.user;
-      const { userId } = user!;
-      const response = await SendEmail.execute(userId, type);
+      const { userId } = req.user!;
+      const response = await sendEmail.execute(userId, type);
       res.status(201).json(response);
     } catch (error) {
       next(error);
@@ -79,12 +81,11 @@ class UserUpdate {
     next: NextFunction,
   ): Promise<void> {
     try {
-      const user = req.user;
-      const { userId } = user!;
+      const { userId } = req.user!;
       const newData = req.body;
       const { token } = req.params;
       const tokenString = token as string;
-      const response = await ChangeEmailOrPasswordToken.execute(
+      const response = await changeEmailOrPasswordToken.execute(
         userId,
         newData,
         tokenString,
@@ -101,10 +102,9 @@ class UserUpdate {
     next: NextFunction,
   ): Promise<void> {
     try {
-      const user = req.user;
-      const { userId } = user!;
+      const { userId } = req.user!;
       const { email } = req.body;
-      const response = await DeactivateAccount.execute(email, userId);
+      const response = await deactivateAccount.execute(email, userId);
       res.status(200).json(response);
     } catch (error) {
       next(error);

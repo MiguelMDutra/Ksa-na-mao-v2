@@ -12,7 +12,7 @@ const userRepo = new UserRepo();
 const userHelper = new UserHelper();
 
 class ChangeEmailOrPasswordToken {
-  static async execute(
+  async execute(
     userId: number,
     newData: UserBasicsPassword,
     token?: string,

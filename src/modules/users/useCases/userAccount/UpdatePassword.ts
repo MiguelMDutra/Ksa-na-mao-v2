@@ -9,7 +9,7 @@ const userRepo = new UserRepo();
 const userHelper = new UserHelper();
 
 class UpdatePassword {
-  static async execute(
+  async execute(
     data: {
       password: string;
       newPassword: string;

@@ -6,7 +6,7 @@ const userRepository = new UserRepository();
 const userHelper = new UserHelper();
 
 class DeactivateAccount {
-  static async execute(email: string, userId: number): Promise<MessageOnly> {
+  async execute(email: string, userId: number): Promise<MessageOnly> {
     const user = await userHelper.findByIdPassword(userId);
 
     if (user.email === email) {

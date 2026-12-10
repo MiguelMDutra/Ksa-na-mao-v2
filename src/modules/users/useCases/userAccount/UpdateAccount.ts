@@ -8,7 +8,7 @@ const userHelper = new UserHelper();
 const userRepo = new UserRepo();
 
 class UpdateAccount {
-  static async execute(data: UpdateData, userId: number): Promise<object> {
+  async execute(data: UpdateData, userId: number): Promise<object> {
     if (
       data === undefined ||
       (!data.bio?.trim() && !data.name?.trim() && !data.username?.trim())
