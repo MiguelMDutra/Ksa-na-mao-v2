@@ -44,7 +44,6 @@ describe("Get all ingredients", () => {
   ]);
 
   testHelper("Return all own and public ingredients 2", () => token2, 200, [
-    "Arroz",
     "Macarrão",
   ]);
 

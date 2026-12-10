@@ -10,42 +10,49 @@ import PantryHelper from "../../repository/pantry/Pantry.HELPER";
 import AppError from "@src/core/errors/AppError.error";
 import Forbidden from "@src/core/errors/Forbidden.error";
 import BadRequest from "@src/core/errors/BadRequest.error";
+import IngredientHelper from "@src/modules/ingredient/repository/ingredients/Ingredients.HELPER";
+import { PantryIngredientUpdateAndGetResponse } from "@src/core/types/pantry/PantryIngredients/PantryIngredient.response";
 
-const ph = new PantryHelper();
-const pir = new PantryIngredientRepository();
-const pih = new PantryIngredientHelper();
+const pantryHelper = new PantryHelper();
+const pantryIngredientRepository = new PantryIngredientRepository();
+const pantryIngredientHelper = new PantryIngredientHelper();
+const ingredientHelper = new IngredientHelper();
 const sequelize = models.sequelize;
 
 class UpdatePantryIngredient {
   async execute(
-    data: PantryIngredientModel[],
+    data: PantryIngredientUpdate[],
     pantryId: number,
-    ingredientId: number,
     userId: number,
-  ): Promise<void> {
-    if (!(await ph.isUserOwner(pantryId, userId))) {
+  ): Promise<(PantryIngredientUpdateAndGetResponse | null)[]> {
+    if (!(await pantryHelper.isUserOwner(pantryId, userId))) {
       throw new Forbidden();
     }
-    if (data.length === 0 || isNaN(ingredientId) || isNaN(pantryId)) {
+    if (!data || data.length === 0) {
       throw new BadRequest("Envie algo para atualizar!");
     }
-    await sequelize.transaction(async (t: Transaction) => {
-      await Promise.all(
+    return await sequelize.transaction(async (t: Transaction) => {
+      return await Promise.all(
         data.map(async (ingredient: PantryIngredientUpdate) => {
-          const foundIngredient = await pih.findOneIngredient(
-            ingredientId,
-            pantryId,
-            t,
+          await ingredientHelper.getAccessibleIngredient(
+            ingredient.ingredientId,
+            userId,
           );
+
+          const foundIngredient =
+            await pantryIngredientHelper.findOneIngredient(
+              ingredient.ingredientId,
+              pantryId,
+              t,
+            );
 
           if (!foundIngredient) {
             const [pantryIngredient, created]: [
               PantryIngredientModel,
               boolean,
-            ] = await pir.createPantryIngredient(
+            ] = await pantryIngredientRepository.createPantryIngredient(
               {
                 ingredientId: ingredient.ingredientId,
-                pantryId: pantryId,
                 minimumQuantity: ingredient.minimumQuantity,
                 currentQuantity: ingredient.currentQuantity,
                 expirationDate: ingredient.expirationDate,
@@ -57,16 +64,24 @@ class UpdatePantryIngredient {
               throw new AppError(
                 "Houve um erro no servidor... tente novamente!",
               );
-            return pantryIngredient;
+            return pantryIngredient.toJSON() as PantryIngredientUpdateAndGetResponse;
           }
 
-          const updatedIngredient = await pir.update(
+          await pantryIngredientRepository.update(
             foundIngredient,
             ingredient,
             t,
           );
 
-          return updatedIngredient;
+          const updatedIngredient =
+            await pantryIngredientHelper.findOneIngredient(
+              ingredient.ingredientId,
+              pantryId,
+            );
+
+          if (updatedIngredient)
+            return updatedIngredient.toJSON() as PantryIngredientUpdateAndGetResponse;
+          throw new AppError("Erro no servidor");
         }),
       );
     });

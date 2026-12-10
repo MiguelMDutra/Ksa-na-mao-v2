@@ -5,6 +5,7 @@ class ShoppingListItem extends Model {
   declare shoppingListItemId: number;
   declare shoppingListId: number;
   declare ingredientId: number;
+  declare unitId: number;
   declare amount: number;
   declare purchasedAt: Date;
   declare createdAt: Date;
@@ -18,6 +19,10 @@ class ShoppingListItem extends Model {
     ShoppingListItem.belongsTo(models.ingredient, {
       foreignKey: "ingredientId",
       as: "ingredient",
+    });
+    ShoppingListItem.belongsTo(models.unit, {
+      foreignKey: "unitId",
+      as: "unitDetails",
     });
   }
 }
@@ -44,6 +49,13 @@ export default (sequelize: Sequelize) => {
         references: {
           model: "Ingredients",
           key: "ingredientId",
+        },
+      },
+      unitId: {
+        type: DataTypes.INTEGER,
+        references: {
+          model: "Units",
+          key: "unitId",
         },
       },
       amount: {

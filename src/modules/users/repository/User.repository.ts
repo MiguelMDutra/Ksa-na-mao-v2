@@ -6,9 +6,9 @@ import {
   UserBasics,
   UserUpdate,
 } from "@src/core/types/user/User.types";
-import PantryRepository from "@src/modules/pantry/repository/pantry/Pantry.repository";
+import CreatePantry from "@src/modules/pantry/useCases/pantry/CreatePantry";
 
-const pantryRepository = new PantryRepository();
+const createPantry = new CreatePantry();
 const sequelize = models.sequelize;
 const userModel = models.user;
 const userChangeTokenModel = models.userChangeToken;
@@ -34,7 +34,7 @@ class UserRepository {
         name: "Primeiro estoque!",
       };
 
-      await pantryRepository.createPantry(data, t);
+      await createPantry.execute(data, t);
 
       if (created) {
         return {

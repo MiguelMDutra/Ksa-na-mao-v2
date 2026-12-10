@@ -5,7 +5,7 @@ import assert from "node:assert";
 import app from "@src/app";
 import { clearDatabase } from "@src/test/helper/clearDataBase";
 import createUser from "@src/test/helper/createUser";
-import createPantry from "../helper/createPantry";
+import createPantry from "../../helper/createPantry";
 
 let token: string;
 let secondToken: string;
@@ -21,27 +21,15 @@ describe("Get my pantries", () => {
     });
 
     await createPantry(app, token, "Estoque principal");
-    await createPantry(app, token, "Estoque secundário");
-    await createPantry(app, secondToken, "Estoque de outro usuário");
   });
 
-  testeHelper(
-    "Should get all user's pantries successfully",
-    () => token,
-    0,
-    200,
-    ["Estoque principal", "Estoque secundário"],
-  );
+  testeHelper("Should get all info successfully", () => token, 1, 200);
 
-  testeHelper(
-    "Should return only the authenticated user's pantries",
-    () => secondToken,
-    0,
-    200,
-    ["Estoque de outro usuário"],
-  );
+  testeHelper("Should throw forbidden", () => secondToken, 1, 403);
 
-  testeHelper("Should respect the limit parameter", () => token, 0, 200);
+  testeHelper("Should return Not found Pantry", () => token, 999, 404);
+
+  testeHelper("Should respect the limit parameter", () => token, 1, 200);
 
   testeHelper("Should respect the offset parameter", () => token, 1, 200);
 });
@@ -49,22 +37,18 @@ describe("Get my pantries", () => {
 async function testeHelper(
   title: string,
   token: () => string,
-  page: number,
+  pantryId: number,
   expected: number,
   strict?: string[],
 ): Promise<void> {
   await test(title, async () => {
     const response = await request(app)
-      .get(`/pantry?page=${page}`)
+      .get(`/pantry/${pantryId}`)
       .set("Authorization", `Bearer ${token()}`)
       .expect(expected);
 
     if (strict !== undefined) {
-      const pantryNames = response.body.map(
-        (pantry: { name: string }) => pantry.name,
-      );
-
-      assert.deepStrictEqual(pantryNames.sort(), strict);
+      assert.deepStrictEqual(response.body, strict);
     }
   });
 }

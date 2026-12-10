@@ -26,5 +26,5 @@ export interface IngredientCreate {
 export interface IngredientUpdate {
   name: string;
   type: "Solido" | "Liquido";
-  isPublic: boolean;
+  isPublic?: boolean;
 }

@@ -11,9 +11,13 @@ class Unit extends Model {
   declare deletedAt: Date;
 
   static associate(models: DatabaseModels) {
-    this.hasMany(models.recipeIngredient, {
+    Unit.hasMany(models.recipeIngredient, {
       foreignKey: "unitId",
       as: "recipeEntries",
+    });
+    Unit.hasMany(models.shoppingListItem, {
+      foreignKey: "unitId",
+      as: "shoppingListUnits",
     });
   }
 }

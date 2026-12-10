@@ -63,6 +63,18 @@ describe("Update ingredient", () => {
     1,
   );
 
+  testHelper(
+    "Reject update with isPublic and not being admin",
+    () => token1,
+    403,
+    {
+      name: "Arroz integral",
+      type: "Solido",
+      isPublic: true,
+    },
+    1,
+  );
+
   testHelper("Reject update with empty data", () => token1, 400, {}, 1);
 
   testHelper(

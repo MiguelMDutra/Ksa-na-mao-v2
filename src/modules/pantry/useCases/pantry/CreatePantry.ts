@@ -5,11 +5,14 @@ import { Transaction } from "sequelize";
 import PantryRepository from "../../repository/pantry/Pantry.repository";
 import PantryUsersRepository from "../../repository/pantryUser/PantryUser.repository";
 import PantryUserHelper from "../../repository/pantryUser/PantryUser.HELPER";
+import ShoppingListRepository from "@src/modules/shoppingList/repository/ShoppingList/ShoppingList.repository";
 import models from "@src/database/models";
+
 const sequelize = models.sequelize;
 const pantryRepository = new PantryRepository();
 const pantryUsersRepository = new PantryUsersRepository();
 const pantryUserHelper = new PantryUserHelper();
+const shoppingListRepository = new ShoppingListRepository();
 
 class CreatePantry {
   async execute(data: PantryCreate, t?: Transaction): Promise<boolean> {
@@ -41,7 +44,16 @@ class CreatePantry {
         transaction,
       );
 
-      // _await shoppingListServices.createShoppingList(pantry.id, transaction);
+      const dataShoppingList = {
+        name: data.name,
+        userId: data.ownerId,
+        pantryId: pantryId,
+      };
+
+      await shoppingListRepository.createShoppingList(
+        dataShoppingList,
+        transaction,
+      );
 
       return created;
     };

@@ -5,24 +5,23 @@ import assert from "node:assert";
 import app from "@src/app";
 import { clearDatabase } from "@src/test/helper/clearDataBase";
 import createUser from "@src/test/helper/createUser";
-import createPantry from "../helper/createPantry";
+import createPantry from "../../helper/createPantry";
 
 let token: string;
-let secondToken: string;
+let token2: string;
 
 describe("Delete pantry", () => {
   before(async () => {
     await clearDatabase();
 
     token = await createUser(app, {});
-    secondToken = await createUser(app, {
+    token2 = await createUser(app, {
       username: "newname",
       email: "newEmail@gmail.com",
     });
 
     await createPantry(app, token, "Estoque principal");
-    await createPantry(app, token, "Estoque secundário");
-    await createPantry(app, secondToken, "Estoque de outro usuário");
+    await createPantry(app, token2, "Estoque principal");
   });
 
   test("Should delete a pantry successfully", async () => {
@@ -51,7 +50,7 @@ describe("Delete pantry", () => {
   test("Should throw Forbidden when deleting another user's pantry", async () => {
     const response = await request(app)
       .delete("/pantry/3")
-      .set("Authorization", `Bearer ${token}`)
+      .set("Authorization", `Bearer ${token2}`)
       .expect(403);
 
     assert.deepStrictEqual(response.body, {
