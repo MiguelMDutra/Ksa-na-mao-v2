@@ -93,7 +93,7 @@ describe("Create shopping list item", () => {
     validData,
     () => fakeToken,
     999,
-    500,
+    401,
   );
 
   testHelper(

@@ -32,7 +32,6 @@ describe("Update pantry", () => {
     {
       message: "Estoque atualizado com sucesso!",
       pantry: {
-        deletedAt: null,
         ingredients: [],
         name: "Novo nome",
         owner: {
