@@ -7,9 +7,9 @@ const userHelper = new UserHelper();
 
 class DeactivateAccount {
   async execute(email: string, userId: number): Promise<MessageOnly> {
-    const user = await userHelper.findByIdPassword(userId);
+    const user = await userHelper.findByEmail(email);
 
-    if (user.email === email) {
+    if (user && user.email === email) {
       const isDeleted = await userRepository.DeactivateAccount(userId);
       if (isDeleted) return { message: "Conta desativada com sucesso!" };
       return { message: "Algum erro aconteceu na criação da conta." };

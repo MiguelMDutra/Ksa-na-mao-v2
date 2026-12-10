@@ -6,10 +6,7 @@ const userHelper = new UserHelper();
 
 class SendEmail {
   async execute(userId: number, type: string): Promise<MessageOnly> {
-    const user = await userHelper.userAllNoSensitives(userId, [
-      "email",
-      "username",
-    ]);
+    const user = await userHelper.findByEmailPassword({ userId });
 
     if (type === "updateEmail") {
       await brevoService.sendEmail(

@@ -25,7 +25,7 @@ export default async (
 
   const response = await request(app).post("/signUp").send(body).expect(201);
 
-  const token: unknown = response.body.token;
+  const { token } = response.body.token;
 
   if (typeof token !== "string") {
     throw new AppError("A resposta do login não contém um token válido.");
