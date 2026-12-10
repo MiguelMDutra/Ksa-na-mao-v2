@@ -26,6 +26,7 @@ class ShoppingListRepository {
             {
               model: pantryUserModel,
               as: "memberships",
+              required: false,
               attributes: ["userId"],
               where: {
                 userId: {
@@ -42,7 +43,11 @@ class ShoppingListRepository {
             },
           ],
         },
-        { model: userModel, as: "user", attributes: ["username", "name"] },
+        {
+          model: userModel,
+          as: "user",
+          attributes: ["username", "name", "pfp"],
+        },
       ],
     });
   }

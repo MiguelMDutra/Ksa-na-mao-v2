@@ -3,6 +3,7 @@ import request from "supertest";
 import app from "@src/app";
 import createUser from "@src/test/helper/createUser";
 import { clearDatabase } from "@src/test/helper/clearDataBase";
+import assert from "node:assert";
 
 let token: string;
 let token2: string;
@@ -19,7 +20,21 @@ describe("GetShoppingListDetailsById", () => {
     });
   });
 
-  testHelper("Get info successfully", 1, 200, () => token);
+  testHelper("Get info successfully", 1, 200, () => token, {
+    Pantry: {
+      memberships: [],
+      name: "Primeiro estoque!",
+    },
+    deletedAt: null,
+    name: "Primeiro estoque!",
+    pantryId: 1,
+    shoppingListId: 1,
+    user: {
+      name: null,
+      username: "Migus",
+    },
+    userId: 1,
+  });
 
   testHelper(
     "Should not be capable of getting info of other user shopping list",
@@ -36,12 +51,17 @@ async function testHelper(
   pantryIdParam: number,
   expected: number,
   getToken: () => string,
+  strict?: object,
 ): Promise<void> {
   await test(title, async () => {
     const token = getToken();
-    await request(app)
+    const response = await request(app)
       .get(`/pantries/${pantryIdParam}/shopping-lists/`)
       .set("Authorization", `Bearer ${token}`)
       .expect(expected);
+
+    if (strict !== undefined) {
+      assert.partialDeepStrictEqual(response.body, strict);
+    }
   });
 }
