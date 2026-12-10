@@ -20,6 +20,6 @@ export interface ShoppingListCreate {
 }
 
 export interface ShoppingListUpdate {
-  name: string;
-  userId: number;
+  name?: string;
+  userId?: number;
 }
