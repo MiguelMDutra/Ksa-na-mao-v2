@@ -56,8 +56,8 @@ export default (sequelize: Sequelize) => {
     },
     {
       sequelize,
-      modelName: "PreparationRequest",
-      tableName: "PreparationRequests",
+      modelName: "PreparationRecord",
+      tableName: "PreparationRecords",
       paranoid: true,
     },
   );
