@@ -10,7 +10,7 @@ export default async (
 ): Promise<void> => {
   await request(app)
     .post(`/pantry/${pantryId}/ingredients`)
-    .send({ ingredients: data })
+    .send(data)
     .set("Authorization", `Bearer ${token}`)
     .expect(201);
 };

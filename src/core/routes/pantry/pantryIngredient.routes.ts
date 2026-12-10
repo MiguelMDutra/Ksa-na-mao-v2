@@ -13,10 +13,8 @@ R.post("/pantry/:pantryId/ingredients", verify, (req: Request, res: Response) =>
   pantryIngredientController.create(req, res),
 );
 
-R.patch(
-  "/pantry/:pantryId/ingredient/:ingredientId",
-  verify,
-  (req: Request, res: Response) => pantryIngredientController.update(req, res),
+R.patch("/pantry/:pantryId/ingredient", verify, (req: Request, res: Response) =>
+  pantryIngredientController.update(req, res),
 );
 
 export default R;
