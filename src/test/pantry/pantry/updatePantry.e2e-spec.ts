@@ -40,7 +40,6 @@ describe("Update pantry", () => {
           userId: 1,
           username: "Migus",
         },
-        ownerId: 1,
         pantryId: 1,
       },
     },
