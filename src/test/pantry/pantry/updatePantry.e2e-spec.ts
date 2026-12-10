@@ -29,6 +29,22 @@ describe("Update pantry", () => {
     1,
     { name: "Novo nome" },
     200,
+    {
+      message: "Estoque atualizado com sucesso!",
+      pantry: {
+        deletedAt: null,
+        ingredients: [],
+        name: "Novo nome",
+        owner: {
+          name: null,
+          pfp: null,
+          userId: 1,
+          username: "Migus",
+        },
+        ownerId: 1,
+        pantryId: 1,
+      },
+    },
   );
 
   testeHelper(
@@ -86,7 +102,7 @@ async function testeHelper(
   pantryId: number,
   data: object,
   expected: number,
-  strict?: string[],
+  strict?: object,
 ): Promise<void> {
   await test(title, async () => {
     const response = await request(app)
@@ -96,7 +112,7 @@ async function testeHelper(
       .expect(expected);
 
     if (strict !== undefined) {
-      assert.deepStrictEqual(response.body, strict);
+      assert.partialDeepStrictEqual(response.body, strict);
     }
   });
 }

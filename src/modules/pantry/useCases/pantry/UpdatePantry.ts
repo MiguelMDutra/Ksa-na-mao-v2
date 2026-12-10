@@ -4,7 +4,7 @@ import Forbidden from "@src/core/errors/Forbidden.error";
 import AppError from "@src/core/errors/AppError.error";
 import NotFound from "@src/core/errors/NotFound.error";
 import { PantryUpdate } from "@src/core/types/pantry/pantries/Pantry.types";
-import { MessageOnly } from "@src/core/types/auxiliary-types/responses/messageOnly";
+import { PantryUpdateResponseHTTP } from "@src/core/types/pantry/pantries/Pantry.response";
 import PantryHelper from "../../repository/pantry/Pantry.HELPER";
 import PantryRepository from "../../repository/pantry/Pantry.repository";
 
@@ -14,9 +14,9 @@ const pantryHelper = new PantryHelper();
 class UpdatePantry {
   async updateNamePantry(
     data: PantryUpdate,
-    id: number,
+    pantryId: number,
     userId: number,
-  ): Promise<MessageOnly> {
+  ): Promise<PantryUpdateResponseHTTP> {
     if (data.ownerId) {
       throw new BadRequest("Você não pode atualizar o dono do estoque aqui.");
     }
@@ -25,10 +25,10 @@ class UpdatePantry {
       throw new BadRequest("Você precisa informar um nome válido.");
     }
 
-    const pantryExists = await pantryHelper.pantryExists(id);
+    const pantryExists = await pantryHelper.pantryExists(pantryId);
     if (!pantryExists) throw new NotFound("Estoque perdido.");
 
-    const isOwner = await pantryHelper.isUserOwner(id, userId);
+    const isOwner = await pantryHelper.isUserOwner(pantryId, userId);
     if (!isOwner) {
       throw new Forbidden("Você só pode atualizar as suas próprias coisas!");
     }
@@ -38,8 +38,13 @@ class UpdatePantry {
       throw new Conflict("Você já tem um estoque com esse nome.");
     }
 
-    const update = await pantryRepository.updatePantry(data, id);
-    if (update) return { message: "Estoque atualizado com sucesso!" };
+    const update = await pantryRepository.updatePantry(data, pantryId);
+    const updatedPantry = await pantryRepository.getPantryInfos(pantryId);
+    if (update)
+      return {
+        message: "Estoque atualizado com sucesso!",
+        pantry: updatedPantry!,
+      };
     else throw new AppError("O servidor não conseguiu acabar a atualização");
   }
 }

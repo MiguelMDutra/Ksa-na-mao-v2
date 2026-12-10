@@ -29,6 +29,7 @@ class PantryRepository {
   getPantryInfos(id: number): Promise<PantryModel | null> {
     return pantryModel.findOne({
       where: { pantryId: id },
+      attributes: ["pantryId", "name", "createdAt"],
       include: [
         {
           model: pantryIngredientModel,
@@ -38,18 +39,7 @@ class PantryRepository {
         {
           model: userModel,
           as: "owner",
-          attributes: {
-            exclude: [
-              "password",
-              "updatedAt",
-              "bio",
-              "pfp",
-              "role",
-              "createdAt",
-              "deletedAt",
-              "email",
-            ],
-          },
+          attributes: ["userId", "name", "username", "pfp"],
         },
       ],
     });
