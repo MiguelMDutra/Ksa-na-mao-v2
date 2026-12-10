@@ -27,6 +27,21 @@ export async function verify(
     if (active) next();
     else throw new Forbidden("Sua conta está desativada.");
   } catch (error) {
+    if (error instanceof jwt.TokenExpiredError) {
+      next(new Unauthorized("Seu token expirou."));
+      return;
+    }
+
+    if (error instanceof jwt.JsonWebTokenError) {
+      next(new Unauthorized("Token inválido."));
+      return;
+    }
+
+    if (error instanceof Forbidden) {
+      next(error);
+      return;
+    }
+
     next(error);
   }
 }
