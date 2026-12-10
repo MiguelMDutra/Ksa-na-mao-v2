@@ -1,5 +1,5 @@
 import Forbidden from "@src/core/errors/Forbidden.error";
-import { RecipeUpdate } from "@src/core/types/recipe/Recipe.types";
+import { RecipeUpdate } from "@src/core/types/recipe/recipe/Recipe.types";
 import { MessageOnly } from "@src/core/types/auxiliary-types/responses/messageOnly";
 import RecipeHelper from "../../repository/recipe/Recipe.HELPER";
 import RecipeRepo from "../../repository/recipe/Recipe.repo";

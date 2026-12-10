@@ -1,5 +1,8 @@
 import BadRequest from "@src/core/errors/BadRequest.error";
-import { RecipeCreate, RecipeModel } from "@src/core/types/recipe/Recipe.types";
+import {
+  RecipeCreate,
+  RecipeModel,
+} from "@src/core/types/recipe/recipe/Recipe.types";
 import { MessageOnly } from "@src/core/types/auxiliary-types/responses/messageOnly";
 import RecipeRepo from "../../repository/recipe/Recipe.repo";
 import models from "@src/database/models";

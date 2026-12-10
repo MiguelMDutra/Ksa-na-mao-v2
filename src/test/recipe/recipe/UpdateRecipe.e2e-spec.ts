@@ -3,7 +3,7 @@ import test, { before, describe } from "node:test";
 import assert from "node:assert";
 
 import app from "@src/app";
-import { RecipeUpdate } from "@src/core/types/recipe/Recipe.types";
+import { RecipeUpdate } from "@src/core/types/recipe/recipe/Recipe.types";
 import { clearDatabase } from "@src/test/helper/clearDataBase";
 import createUser from "@src/test/helper/createUser";
 import createUnit from "@src/test/helper/createUnit";

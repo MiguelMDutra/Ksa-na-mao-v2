@@ -1,4 +1,4 @@
-import { RecipeCreate } from "@src/core/types/recipe/Recipe.types";
+import { RecipeCreate } from "@src/core/types/recipe/recipe/Recipe.types";
 import { RecipeIngredientsCreate } from "@src/core/types/recipe/RecipeIngredient.types";
 import type { Express } from "express";
 import request from "supertest";

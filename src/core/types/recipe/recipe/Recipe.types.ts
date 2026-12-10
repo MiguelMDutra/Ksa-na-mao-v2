@@ -1,5 +1,5 @@
 import { Model, InferAttributes, InferCreationAttributes } from "sequelize";
-import { RecipeIngredientsCreate } from "./RecipeIngredient.types";
+import { RecipeIngredientsCreate } from "../RecipeIngredient.types";
 
 export class RecipeModel extends Model<
   InferAttributes<RecipeModel>,

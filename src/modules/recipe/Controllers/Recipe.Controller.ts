@@ -148,11 +148,17 @@ class RecipeController {
     next: NextFunction,
   ): Promise<void> {
     try {
+      const servings = getParamNumber(req.params.servings, 1);
       const recipeId = getParamNumber(req.params.recipeId);
       const userId = req.user!.userId;
       const pantryId = getParamNumber(req.params.pantryId);
 
-      const response = await makeARecipe.execute(recipeId, userId, pantryId);
+      const response = await makeARecipe.execute(
+        servings,
+        recipeId,
+        userId,
+        pantryId,
+      );
 
       res.status(200).json(response);
     } catch (error) {

@@ -3,7 +3,7 @@ import {
   RecipeCreate,
   RecipeModel,
   RecipeUpdate,
-} from "@src/core/types/recipe/Recipe.types";
+} from "@src/core/types/recipe/recipe/Recipe.types";
 import models from "@src/database/models";
 import { Transaction, WhereOptions } from "sequelize";
 

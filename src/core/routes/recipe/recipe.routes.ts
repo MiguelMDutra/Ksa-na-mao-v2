@@ -39,7 +39,7 @@ R.delete(
 );
 
 R.post(
-  "/recipes/:recipeId/make/:pantryId",
+  "/recipes/:recipeId/make/:pantryId/servings/:servings",
   verify,
   (req: Request, res: Response, next: NextFunction) =>
     recipeController.makeARecipe(req, res, next),

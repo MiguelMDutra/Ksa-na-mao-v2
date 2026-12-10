@@ -1,6 +1,6 @@
 import NotFound from "@src/core/errors/NotFound.error";
 import RecipeRepo from "../../repository/recipe/Recipe.repo";
-import { RecipeModel } from "@src/core/types/recipe/Recipe.types";
+import { RecipeModel } from "@src/core/types/recipe/recipe/Recipe.types";
 
 const recipeRepo = new RecipeRepo();
 
