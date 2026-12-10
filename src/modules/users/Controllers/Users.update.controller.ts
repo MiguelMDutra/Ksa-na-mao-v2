@@ -4,6 +4,9 @@ import SendEmail from "../useCases/userAccount/SendEmail";
 import ChangeEmailOrPasswordToken from "../useCases/userAccount/ChangeEmailOrPasswordToken";
 import UpdatePassword from "../useCases/userAccount/UpdatePassword";
 import DeactivateAccount from "../useCases/userAccount/DeactivateAccount";
+import DeactivateAccountAsAdmin from "../useCases/userAccount/DeactivateAccountAdmin";
+
+const deactivateAccountAsAdmin = new DeactivateAccountAsAdmin();
 
 class UserUpdate {
   async updateBasics(
@@ -102,6 +105,20 @@ class UserUpdate {
       const { userId } = user!;
       const { email } = req.body;
       const response = await DeactivateAccount.execute(email, userId);
+      res.status(200).json(response);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async deactivateAccountAsAdmin(
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> {
+    try {
+      const { userId, role } = req.user!;
+      const response = await deactivateAccountAsAdmin.execute(userId, role);
       res.status(200).json(response);
     } catch (error) {
       next(error);
