@@ -3,7 +3,7 @@ import test, { before, describe } from "node:test";
 import assert from "node:assert";
 
 import app from "@src/app";
-import { PantryCreate } from "@src/core/types/pantry/Pantry.types";
+import { PantryCreate } from "@src/core/types/pantry/pantries/Pantry.types";
 import { clearDatabase } from "@src/test/helper/clearDataBase";
 import createUser from "@src/test/helper/createUser";
 
@@ -22,7 +22,7 @@ describe("Create pantry", () => {
   });
 
   const validData = {
-    name: `${Date.now()}`,
+    name: "Nova pantry",
   } as PantryCreate;
 
   testeHelper(
@@ -30,6 +30,13 @@ describe("Create pantry", () => {
     validData,
     () => token,
     201,
+    {
+      message: "Estoque criado com sucesso!",
+      pantry: {
+        name: "Nova pantry",
+        pantryId: 3,
+      },
+    },
   );
 
   testeHelper(
@@ -110,7 +117,7 @@ async function testeHelper(
       .expect(expected);
 
     if (strict !== undefined) {
-      assert.deepStrictEqual(response.body, strict);
+      assert.partialDeepStrictEqual(response.body, strict);
     }
   });
 }

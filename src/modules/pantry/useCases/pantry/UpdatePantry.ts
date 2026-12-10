@@ -3,7 +3,7 @@ import Conflict from "@src/core/errors/Conflict.error";
 import Forbidden from "@src/core/errors/Forbidden.error";
 import AppError from "@src/core/errors/AppError.error";
 import NotFound from "@src/core/errors/NotFound.error";
-import { PantryUpdate } from "@src/core/types/pantry/Pantry.types";
+import { PantryUpdate } from "@src/core/types/pantry/pantries/Pantry.types";
 import { MessageOnly } from "@src/core/types/auxiliary-types/responses/messageOnly";
 import PantryHelper from "../../repository/pantry/Pantry.HELPER";
 import PantryRepository from "../../repository/pantry/Pantry.repository";

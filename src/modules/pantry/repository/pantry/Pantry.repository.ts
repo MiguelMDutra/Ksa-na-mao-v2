@@ -1,9 +1,9 @@
-import { CreatePantryResponse } from "@src/core/types/pantry/aux-types/createPantryResponse";
+import { CreatePantryResponse } from "@src/core/types/pantry/pantries/Pantry.response";
 import {
   PantryCreate,
   PantryUpdate,
   PantryModel,
-} from "@src/core/types/pantry/Pantry.types";
+} from "@src/core/types/pantry/pantries/Pantry.types";
 import models from "@src/database/models";
 import { Transaction } from "sequelize";
 const pantryModel = models.pantry;
@@ -79,7 +79,12 @@ class PantryRepository {
       { transaction },
     );
 
-    return { created: created, pantryId: pantry.pantryId };
+    return {
+      name: pantry.name,
+      created: created,
+      pantryId: pantry.pantryId,
+      createdAt: pantry.createdAt,
+    };
   }
 
   async updatePantry(

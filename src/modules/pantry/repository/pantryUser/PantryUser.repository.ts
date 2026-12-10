@@ -1,4 +1,4 @@
-import { PantryUserCreate } from "@src/core/types/pantry/pantryUser.types";
+import { PantryUserCreate } from "@src/core/types/pantry/pantryUsers/pantryUser.types";
 import models from "@src/database/models";
 import { Transaction } from "sequelize";
 const pantryUserModel = models.pantryUser;

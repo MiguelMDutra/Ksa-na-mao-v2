@@ -1,4 +1,4 @@
-import { PantryModel } from "@src/core/types/pantry/Pantry.types";
+import { PantryModel } from "@src/core/types/pantry/pantries/Pantry.types";
 import PantryRepository from "../../repository/pantry/Pantry.repository";
 
 const pantryRepository = new PantryRepository();

@@ -1,6 +1,7 @@
 import BadRequest from "@src/core/errors/BadRequest.error";
 import Conflict from "@src/core/errors/Conflict.error";
-import { PantryCreate } from "@src/core/types/pantry/Pantry.types";
+import { PantryCreate } from "@src/core/types/pantry/pantries/Pantry.types";
+import { PantryPostResponseHTTP } from "@src/core/types/pantry/pantries/Pantry.response";
 import { Transaction } from "sequelize";
 import PantryRepository from "../../repository/pantry/Pantry.repository";
 import PantryUsersRepository from "../../repository/pantryUser/PantryUser.repository";
@@ -15,7 +16,10 @@ const pantryUserHelper = new PantryUserHelper();
 const shoppingListRepository = new ShoppingListRepository();
 
 class CreatePantry {
-  async execute(data: PantryCreate, t?: Transaction): Promise<boolean> {
+  async execute(
+    data: PantryCreate,
+    t?: Transaction,
+  ): Promise<PantryPostResponseHTTP> {
     if (!data.name || !data.name.trim()) {
       throw new BadRequest("O estoque precisa de um nome");
     }
@@ -29,11 +33,9 @@ class CreatePantry {
 
     const createTransaction = async (
       transaction: Transaction,
-    ): Promise<boolean> => {
-      const { created, pantryId } = await pantryRepository.createPantry(
-        data,
-        transaction,
-      );
+    ): Promise<PantryPostResponseHTTP> => {
+      const { name, created, pantryId, createdAt } =
+        await pantryRepository.createPantry(data, transaction);
 
       if (!created) {
         throw new Conflict("Já existe um estoque com esse nome.");
@@ -55,7 +57,10 @@ class CreatePantry {
         transaction,
       );
 
-      return created;
+      return {
+        message: "Estoque criado com sucesso!",
+        pantry: { name, pantryId, createdAt },
+      };
     };
 
     if (t) {

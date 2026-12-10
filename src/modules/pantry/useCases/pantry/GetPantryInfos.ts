@@ -1,4 +1,4 @@
-import { PantryModel } from "@src/core/types/pantry/Pantry.types";
+import { PantryModel } from "@src/core/types/pantry/pantries/Pantry.types";
 import NotFound from "@src/core/errors/NotFound.error";
 import Forbidden from "@src/core/errors/Forbidden.error";
 import PantryRepository from "../../repository/pantry/Pantry.repository";
