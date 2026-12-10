@@ -7,6 +7,10 @@ import models from "@models";
 const userModel = models.user;
 
 class UserHelper {
+  async userExists(userId: number): Promise<boolean> {
+    return (await userModel.findByPk(userId)) !== null;
+  }
+
   async findByEmail(email: string): Promise<UserFindByEmail | null> {
     const user = await userModel.findOne({
       where: { email },
