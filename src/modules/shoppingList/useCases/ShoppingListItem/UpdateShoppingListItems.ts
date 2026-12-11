@@ -1,4 +1,6 @@
 import Forbidden from "@src/core/errors/Forbidden.error";
+import BadRequest from "@src/core/errors/BadRequest.error";
+import NotFound from "@src/core/errors/NotFound.error";
 import {
   ListItemUpdate,
   ShoppingListItemModel,
@@ -6,12 +8,15 @@ import {
 import PantryUserRepository from "@src/modules/pantry/repository/pantryUser/PantryUser.repository";
 import ShoppingListItemRepository from "../../repository/ShoppingListItem/ShoppingListItem.repository";
 import IngredientHelper from "@src/modules/ingredient/repository/ingredients/Ingredients.HELPER";
+import UnitRepository from "@src/modules/ingredient/repository/units/Unit.repository";
+import NormalizeUnitAndQuantity from "@src/modules/ingredient/useCases/units/NormalizeUnit";
 import models from "@src/database/models";
-import NotFound from "@src/core/errors/NotFound.error";
 
 const pantryUserRepository = new PantryUserRepository();
 const shoppingListItemRepository = new ShoppingListItemRepository();
 const ingredientHelper = new IngredientHelper();
+const unitRepository = new UnitRepository();
+const normalizeUnitAndQuantity = new NormalizeUnitAndQuantity();
 const sequelize = models.sequelize;
 
 class UpdateShoppingListItem {
@@ -55,8 +60,31 @@ class UpdateShoppingListItem {
       async (t): Promise<ShoppingListItemModel[]> => {
         const result: ShoppingListItemModel[] = await Promise.all(
           data.map(async (ingredient): Promise<ShoppingListItemModel> => {
+            await ingredientHelper.getAccessibleIngredient(
+              ingredient.ingredientId,
+              userId,
+            );
+
+            if (!(await unitRepository.getUnits({ unitId: ingredient.unitId })))
+              throw new BadRequest("Essa unidade não está cadastrada!");
+
+            if (!ingredient.quantity || ingredient.quantity <= 0)
+              throw new BadRequest("A quantidade deve ser maior que zero!");
+
+            const [amount, unitId] = await normalizeUnitAndQuantity.execute(
+              ingredient.unitId,
+              ingredient.ingredientId,
+              (ingredient.amount ?? 1) * ingredient.quantity,
+            );
+
+            const normalizedIngredient = {
+              amount,
+              unitId,
+              ingredientId: ingredient.ingredientId,
+            };
+
             await shoppingListItemRepository.updateShoppingListItem(
-              ingredient,
+              normalizedIngredient,
               pantryId,
               t,
             );

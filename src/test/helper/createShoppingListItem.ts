@@ -17,18 +17,17 @@ export default async (
     unitId?: number;
   },
 ): Promise<void> => {
-  const body = [
-    {
-      shoppingListId: shoppingListId ?? 1,
-      ingredientId: ingredientId ?? 1,
-      amount: amount ?? 1,
-      unitId: unitId ?? 1,
-    },
-  ];
+  const body = {
+    shoppingListId: shoppingListId ?? 1,
+    ingredientId: ingredientId ?? 1,
+    amount: amount ?? 1,
+    unitId: unitId ?? 1,
+    quantity: 1,
+  };
 
   await request(app)
     .post(`/pantries/${pantryIdParam}/shopping-list-items`)
-    .send(body)
     .set("Authorization", `Bearer ${token}`)
+    .send([body])
     .expect(201);
 };

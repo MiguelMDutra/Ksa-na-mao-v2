@@ -26,6 +26,12 @@ describe("Update shopping list items", () => {
 
     await createUnit(app, token, {});
 
+    await createUnit(app, token, {
+      name: "quilo",
+      abbreviation: "kg",
+      type: "Mass",
+    });
+
     await createIngredient(
       app,
       { userId: 1, name: "Arroz", type: "Mass", isPublic: true },
@@ -51,8 +57,34 @@ describe("Update shopping list items", () => {
     1,
     200,
     [
-      { ingredientId: 2, amount: 5, unitId: 2 },
-      { ingredientId: 1, amount: 3, unitId: 1 },
+      { ingredientId: 2, amount: 5, unitId: 2, quantity: 1 },
+      { ingredientId: 1, amount: 3, unitId: 1, quantity: 1 },
+    ],
+    [
+      {
+        amount: 5000,
+        ingredient: {
+          name: "Feijao",
+          type: "Mass",
+        },
+        ingredientId: 2,
+        purchasedAt: null,
+        shoppingListId: 1,
+        shoppingListItemId: 2,
+        unitId: 1,
+      },
+      {
+        amount: 3,
+        ingredient: {
+          name: "Arroz",
+          type: "Mass",
+        },
+        ingredientId: 1,
+        purchasedAt: null,
+        shoppingListId: 1,
+        shoppingListItemId: 1,
+        unitId: 1,
+      },
     ],
   );
 
@@ -84,7 +116,8 @@ async function testHelper(
   tokenFunction: () => string,
   pantryIdParam: number,
   expected: number,
-  expectedInfos?: ListItemUpdate[],
+  data?: ListItemUpdate[],
+  strict?: object,
 ): Promise<void> {
   await test(title, async () => {
     const token = tokenFunction();
@@ -92,24 +125,11 @@ async function testHelper(
     const response = await request(app)
       .put(`/pantries/${pantryIdParam}/shopping-list-items`)
       .set("Authorization", `Bearer ${token}`)
-      .send(expectedInfos)
+      .send(data)
       .expect(expected);
 
-    if (expectedInfos !== undefined && expected === 200) {
-      assert.deepStrictEqual(
-        response.body.map(
-          (item: {
-            ingredient: { name: string };
-            amount: number;
-            unitId: number;
-          }) => ({
-            ingredientId: item.ingredient.name === "Arroz" ? 1 : 2,
-            amount: item.amount,
-            unitId: item.unitId,
-          }),
-        ),
-        expectedInfos,
-      );
+    if (strict !== undefined) {
+      assert.partialDeepStrictEqual(response.body, strict);
     }
   });
 }
