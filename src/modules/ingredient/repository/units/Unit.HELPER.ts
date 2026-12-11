@@ -1,4 +1,4 @@
-import { UnitModel } from "@src/core/types/ingredient/Unit.types";
+import { UnitModel } from "@src/core/types/ingredient/unit/Unit.types";
 import models from "@src/database/models";
 
 const unitModel = models.unit;

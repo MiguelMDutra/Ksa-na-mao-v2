@@ -1,5 +1,8 @@
 import BadRequest from "@src/core/errors/BadRequest.error";
-import { UnitCreate, UnitModel } from "@src/core/types/ingredient/Unit.types";
+import {
+  UnitCreate,
+  UnitModel,
+} from "@src/core/types/ingredient/unit/Unit.types";
 import { MessageOnly } from "@src/core/types/auxiliary-types/responses/messageOnly";
 import UnitRepository from "../../repository/units/Unit.repository";
 import {

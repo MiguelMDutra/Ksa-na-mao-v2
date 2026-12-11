@@ -2,7 +2,7 @@ import { DataTypes, Model, Sequelize } from "sequelize";
 import type { DatabaseModels } from "./index";
 
 class Unit extends Model {
-  declare id: number;
+  declare unitId: number;
   declare name: string;
   declare abbreviation: string;
   declare type: string;

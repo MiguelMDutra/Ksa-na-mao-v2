@@ -1,5 +1,5 @@
 import BadRequest from "@src/core/errors/BadRequest.error";
-import { UnitUpdate } from "@src/core/types/ingredient/Unit.types";
+import { UnitUpdate } from "@src/core/types/ingredient/unit/Unit.types";
 import { MessageOnly } from "@src/core/types/auxiliary-types/responses/messageOnly";
 import UnitRepo from "../../repository/units/Unit.repository";
 import Conflict from "@src/core/errors/Conflict.error";

@@ -4,7 +4,7 @@ export class UnitModel extends Model<
   InferAttributes<UnitModel>,
   InferCreationAttributes<UnitModel>
 > {
-  declare id: number;
+  declare unitId: number;
   declare name: string;
   declare abbreviation: string;
   declare type: string;

@@ -1,5 +1,5 @@
 import { WhereOptions } from "sequelize";
-import { UnitModel } from "@src/core/types/ingredient/Unit.types";
+import { UnitModel } from "@src/core/types/ingredient/unit/Unit.types";
 import UnitRepo from "../../repository/units/Unit.repository";
 
 const unitRepository = new UnitRepo();

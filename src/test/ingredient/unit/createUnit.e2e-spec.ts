@@ -4,7 +4,7 @@ import test, { before, describe } from "node:test";
 import assert from "node:assert";
 import { clearDatabase } from "@src/test/helper/clearDataBase";
 import createUser from "@src/test/helper/createUser";
-import { UnitCreate } from "@src/core/types/ingredient/Unit.types";
+import { UnitCreate } from "@src/core/types/ingredient/unit/Unit.types";
 
 let token1: string;
 let token2: string;
