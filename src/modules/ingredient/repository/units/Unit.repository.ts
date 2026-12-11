@@ -14,9 +14,9 @@ class UnitRepository {
     return await unitModel.findAll({ where: where });
   }
 
-  async getUnitId(type: string): Promise<UnitIdGetResponse | null> {
+  async getUnitId(abbreviation: string): Promise<UnitIdGetResponse | null> {
     return await unitModel.findOne({
-      where: { type: type },
+      where: { abbreviation: abbreviation },
       attributes: ["unitId"],
     });
   }

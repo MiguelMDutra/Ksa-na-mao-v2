@@ -24,7 +24,17 @@ describe("Create recipe ingredient", () => {
       email: "outroemail@gmail.com",
     });
 
-    await createUnit(app, token, {});
+    await createUnit(app, token, {
+      name: "grama",
+      abbreviation: "g",
+      type: "Mass",
+    });
+
+    await createUnit(app, token, {
+      name: "kilo",
+      abbreviation: "kg",
+      type: "Mass",
+    });
 
     await createIngredient(
       app,

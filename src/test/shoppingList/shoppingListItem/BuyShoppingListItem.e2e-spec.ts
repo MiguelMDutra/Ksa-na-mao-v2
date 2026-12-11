@@ -23,7 +23,17 @@ describe("Buy shopping list items", () => {
       email: "email123@gmail.com",
     });
 
-    await createUnit(app, token, {});
+    await createUnit(app, token, {
+      name: "grama",
+      abbreviation: "g",
+      type: "Mass",
+    });
+
+    await createUnit(app, token, {
+      name: "quilo",
+      abbreviation: "kg",
+      type: "Mass",
+    });
 
     await createIngredient(
       app,
@@ -51,6 +61,51 @@ describe("Buy shopping list items", () => {
       shoppingListId: 2,
     });
   });
+
+  testHelper(
+    "Should buy shopping list items and normalize quantities to grams",
+    () => token,
+    1,
+    200,
+    [
+      {
+        shoppingListId: 1,
+        ingredientId: 1,
+        amount: 2,
+        quantity: 3,
+        unitId: 2,
+        minimumQuantity: 1,
+      },
+      {
+        shoppingListId: 1,
+        ingredientId: 2,
+        amount: 1,
+        quantity: 2,
+        unitId: 2,
+        minimumQuantity: 1,
+      },
+    ],
+    [
+      {
+        currentQuantity: 6000,
+        deletedAt: null,
+        expirationDate: null,
+        id: 1,
+        ingredientId: 1,
+        minimumQuantity: 1,
+        pantryId: 1,
+      },
+      {
+        currentQuantity: 2000,
+        deletedAt: null,
+        expirationDate: null,
+        id: 2,
+        ingredientId: 2,
+        minimumQuantity: 1,
+        pantryId: 1,
+      },
+    ],
+  );
 
   testHelper(
     "Should throw NotFound when ingredient is not in shopping list",
@@ -148,6 +203,7 @@ async function testHelper(
     minimumQuantity?: number;
     expirationDate?: Date;
   }[],
+  strict?: object,
 ): Promise<void> {
   await test(title, async () => {
     const token = tokenFunction();
@@ -158,19 +214,8 @@ async function testHelper(
       .send({ data })
       .expect(expected);
 
-    if (expected === 200) {
-      assert.strictEqual(response.body.length, data.length);
-
-      assert.deepStrictEqual(
-        response.body.map((item: { currentQuantity: number }) =>
-          Number(item.currentQuantity),
-        ),
-        [6, 2],
-      );
-
-      for (const item of response.body) {
-        assert.ok(item.id);
-      }
+    if (strict !== undefined) {
+      assert.partialDeepStrictEqual(response.body, strict);
     }
   });
 }
