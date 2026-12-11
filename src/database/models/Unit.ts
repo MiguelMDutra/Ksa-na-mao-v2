@@ -23,6 +23,10 @@ class Unit extends Model {
       foreignKey: "unitId",
       as: "conversionFactors",
     });
+    Unit.hasMany(models.pantryIngredient, {
+      foreignKey: "unitId",
+      as: "pantryIngredients",
+    });
   }
 }
 

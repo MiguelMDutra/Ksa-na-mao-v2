@@ -6,6 +6,7 @@ export class PantryIngredientModel extends Model<
 > {
   declare pantryId: number;
   declare ingredientId: number;
+  declare unitId: number;
   declare currentQuantity: number;
   declare minimumQuantity: number;
   declare expirationDate: Date;
@@ -16,13 +17,22 @@ export class PantryIngredientModel extends Model<
 
 export interface PantryIngredientCreate {
   ingredientId: number;
+  unitId: number;
   currentQuantity?: number;
   minimumQuantity?: number;
   expirationDate?: Date;
 }
 
 export interface PantryIngredientUpdate {
-  id?: number;
+  unitId: number;
+  ingredientId: number;
+  currentQuantity?: number;
+  minimumQuantity?: number;
+  expirationDate?: Date;
+}
+
+export interface PantryIngredientUpdateWithoutUnitId {
+  unitId?: number;
   ingredientId: number;
   currentQuantity?: number;
   minimumQuantity?: number;

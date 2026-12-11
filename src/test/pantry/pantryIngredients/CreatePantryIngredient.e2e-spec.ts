@@ -7,6 +7,7 @@ import { PantryIngredientCreate } from "@src/core/types/pantry/PantryIngredients
 import { clearDatabase } from "@src/test/helper/clearDataBase";
 import createUser from "@src/test/helper/createUser";
 import postIngredient from "@src/test/helper/postIngredient";
+import createUnit from "@src/test/helper/createUnit";
 
 let token: string;
 let token2: string;
@@ -15,10 +16,28 @@ describe("Create pantry ingredient", () => {
   before(async () => {
     await clearDatabase();
 
-    token = await createUser(app, {});
+    token = await createUser(app, { role: "admin" });
     token2 = await createUser(app, {
       username: "newname",
       email: "newEmail@gmail.com",
+    });
+
+    await createUnit(app, token, {
+      abbreviation: "g",
+      name: "grama",
+      type: "Mass",
+    });
+
+    await createUnit(app, token, {
+      abbreviation: "ml",
+      name: "ml",
+      type: "Volume",
+    });
+
+    await createUnit(app, token, {
+      abbreviation: "kg",
+      name: "Quilo",
+      type: "Mass",
     });
 
     await postIngredient(
@@ -32,6 +51,7 @@ describe("Create pantry ingredient", () => {
     {
       ingredientId: 1,
       currentQuantity: 10,
+      unitId: 1,
     },
   ] as PantryIngredientCreate[];
 
@@ -40,18 +60,49 @@ describe("Create pantry ingredient", () => {
     validData,
     () => token,
     201,
+    {
+      message: "Ingredientes adicionados à despensa com sucesso!",
+      pantryIngredients: [
+        {
+          currentQuantity: 10,
+          deletedAt: null,
+          expirationDate: null,
+          id: 1,
+          ingredientId: 1,
+          minimumQuantity: null,
+          pantryId: 1,
+          unitId: 1,
+        },
+      ],
+    },
   );
 
   testeHelper(
-    "Should add quantity when pantry ingredient already exists",
+    "Should add quantity and ignore wrong unitId when pantry ingredient already exists",
     [
       {
         ingredientId: 1,
         currentQuantity: 5,
+        unitId: 2,
       },
     ] as PantryIngredientCreate[],
     () => token,
     201,
+    {
+      message: "Ingredientes adicionados à despensa com sucesso!",
+      pantryIngredients: [
+        {
+          currentQuantity: 15,
+          deletedAt: null,
+          expirationDate: null,
+          id: 1,
+          ingredientId: 1,
+          minimumQuantity: null,
+          pantryId: 1,
+          unitId: 1,
+        },
+      ],
+    },
   );
 
   testeHelper(
@@ -98,7 +149,7 @@ async function testeHelper(
       .expect(expected);
 
     if (strict !== undefined) {
-      assert.deepStrictEqual(response.body, strict);
+      assert.partialDeepStrictEqual(response.body, strict);
     }
   });
 }

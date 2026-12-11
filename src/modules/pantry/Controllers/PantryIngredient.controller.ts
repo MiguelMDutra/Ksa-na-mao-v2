@@ -57,7 +57,7 @@ class PantryIngredientController {
     const ingredients = req.body;
     const { userId } = req.user!;
 
-    await createPantryIngredient.execute(
+    const response = await createPantryIngredient.execute(
       getParamNumber(pantryId),
       ingredients,
       userId,
@@ -65,6 +65,7 @@ class PantryIngredientController {
 
     res.status(201).json({
       message: "Ingredientes adicionados à despensa com sucesso!",
+      pantryIngredients: response,
     });
   }
 

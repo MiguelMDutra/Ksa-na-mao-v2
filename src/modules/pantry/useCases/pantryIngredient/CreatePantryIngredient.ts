@@ -8,11 +8,11 @@ import { Transaction } from "sequelize";
 import models from "@src/database/models";
 import PantryIngredientRepository from "../../repository/pantryIngredient/PantryIngredient.repository";
 import PantryUserRepository from "../../repository/pantryUser/PantryUser.repository";
-import IngredientHelper from "@src/modules/ingredient/repository/ingredients/Ingredients.HELPER";
+import NormalizeUnitAndQuantity from "@src/modules/ingredient/useCases/units/NormalizeUnit";
 
 const pantryIngredientRepository = new PantryIngredientRepository();
 const pantryUserRepository = new PantryUserRepository();
-const ingredientHelper = new IngredientHelper();
+const normalizeUnitAndQuantity = new NormalizeUnitAndQuantity();
 const sequelize = models.sequelize;
 
 class CreatePantryIngredient {
@@ -40,28 +40,54 @@ class CreatePantryIngredient {
     async function execute(t?: Transaction): Promise<PantryIngredientModel[]> {
       return await Promise.all(
         ingredients.map(async (ingredient) => {
-          await ingredientHelper.getAccessibleIngredient(
+          if (!ingredient.ingredientId || !ingredient.unitId)
+            throw new BadRequest(
+              "Os seguintes dados precisam ser selecionados: ",
+              [
+                ingredient.ingredientId ? null : "Ingrediente; ",
+                ingredient.unitId ? "" : "Unidade de medida; ",
+              ],
+            );
+
+          const ingredientResponse =
+            await pantryIngredientRepository.getPantryIngredientById(
+              pantryId,
+              ingredient.ingredientId,
+            );
+
+          if (!ingredientResponse && !ingredient.currentQuantity)
+            throw new BadRequest(
+              "Você precisa mandar a quantidade que tem de algum item",
+            );
+
+          const [quantity, unitId] = await normalizeUnitAndQuantity.execute(
+            ingredient.unitId,
             ingredient.ingredientId,
+            ingredient.currentQuantity ?? ingredientResponse!.currentQuantity,
             userId,
           );
 
+          const normalizedIngredient = {
+            ...ingredient,
+            quantity,
+            unitId,
+          };
+
           const [pantryIngredient, created] =
             await pantryIngredientRepository.createPantryIngredient(
-              ingredient,
+              normalizedIngredient,
               pantryId,
               t,
             );
 
           if (!created) {
-            const currentQuantity = ingredient.currentQuantity
-              ? ingredient.currentQuantity
-              : 0;
-
             await pantryIngredientRepository.addQuantity(
               pantryIngredient,
-              currentQuantity,
+              quantity,
               t,
             );
+
+            await pantryIngredient.reload({ transaction: t });
           }
 
           return pantryIngredient;

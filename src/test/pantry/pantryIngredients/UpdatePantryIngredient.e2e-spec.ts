@@ -7,6 +7,8 @@ import { PantryIngredientCreate } from "@src/core/types/pantry/PantryIngredients
 import { clearDatabase } from "@src/test/helper/clearDataBase";
 import createUser from "@src/test/helper/createUser";
 import postIngredient from "@src/test/helper/postIngredient";
+import createPantryIngredient from "@src/test/helper/createPantryIngredient";
+import createUnit from "@src/test/helper/createUnit";
 
 let token: string;
 let token2: string;
@@ -15,7 +17,7 @@ describe("Update pantry ingredient", () => {
   before(async () => {
     await clearDatabase();
 
-    token = await createUser(app, {});
+    token = await createUser(app, { role: "admin" });
     token2 = await createUser(app, {
       username: "newname",
       email: "newEmail@gmail.com",
@@ -32,12 +34,44 @@ describe("Update pantry ingredient", () => {
       { name: "feijao", type: "Mass", userId: 1 },
       token,
     );
+
+    await createUnit(app, token, {
+      abbreviation: "g",
+      name: "grama",
+      type: "Mass",
+    });
+
+    await createUnit(app, token, {
+      abbreviation: "ml",
+      name: "ml",
+      type: "Volume",
+    });
+
+    await createUnit(app, token, {
+      abbreviation: "kg",
+      name: "Quilo",
+      type: "Mass",
+    });
+
+    await createPantryIngredient(
+      app,
+      token,
+      [
+        {
+          ingredientId: 1,
+          unitId: 1,
+          currentQuantity: 1,
+        },
+      ],
+      1,
+    );
   });
 
   const validData = [
     {
       ingredientId: 1,
       currentQuantity: 10,
+      unitId: 1,
     },
   ] as PantryIngredientCreate[];
 
@@ -46,6 +80,7 @@ describe("Update pantry ingredient", () => {
       ingredientId: 1,
       currentQuantity: 5,
       minimumQuantity: 3,
+      unitId: 1,
     },
   ] as PantryIngredientCreate[];
 
@@ -54,6 +89,7 @@ describe("Update pantry ingredient", () => {
       ingredientId: 99,
       currentQuantity: 5,
       minimumQuantity: 3,
+      unitId: 1,
     },
   ] as PantryIngredientCreate[];
 
@@ -70,6 +106,7 @@ describe("Update pantry ingredient", () => {
           pantryId: 1,
           currentQuantity: 5,
           minimumQuantity: 3,
+          unitId: 1,
         },
       ],
     },
@@ -80,7 +117,8 @@ describe("Update pantry ingredient", () => {
     [
       {
         ingredientId: 1,
-        currentQuantity: 5,
+        currentQuantity: 6,
+        unitId: 1,
       },
     ] as PantryIngredientCreate[],
     () => token,

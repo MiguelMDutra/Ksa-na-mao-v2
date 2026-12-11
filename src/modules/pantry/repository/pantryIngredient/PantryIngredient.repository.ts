@@ -1,9 +1,8 @@
-import BadRequest from "@src/core/errors/BadRequest.error";
 import { OffsetLimit } from "@src/core/types/auxiliary-types/options/pagination.types";
 import {
   PantryIngredientCreate,
   PantryIngredientModel,
-  PantryIngredientUpdate,
+  PantryIngredientUpdateWithoutUnitId,
 } from "@src/core/types/pantry/PantryIngredients/PantryIngredient.types";
 import models from "@src/database/models";
 import { Transaction, WhereOptions } from "sequelize";
@@ -34,8 +33,8 @@ class PantryIngredientRepository {
     pantryId: number,
     ingredientId: number,
     scope?: string,
-  ): Promise<PantryIngredientModel[]> {
-    const response = await pantryIngredientModel.scope(scope).findAll({
+  ): Promise<PantryIngredientModel | null> {
+    const response = await pantryIngredientModel.scope(scope).findOne({
       where: { pantryId, ingredientId },
     });
     return response;
@@ -55,6 +54,7 @@ class PantryIngredientRepository {
         defaults: {
           ingredientId: ingredient.ingredientId,
           pantryId: pantryId,
+          unitId: ingredient.unitId,
           currentQuantity: ingredient.currentQuantity,
           minimumQuantity: ingredient.minimumQuantity,
           expirationDate: ingredient.expirationDate
@@ -78,38 +78,16 @@ class PantryIngredientRepository {
   }
 
   async update(
-    update: PantryIngredientModel,
-    ingredient: PantryIngredientUpdate,
+    ingredient: PantryIngredientUpdateWithoutUnitId,
+    pantryId: number,
     t?: Transaction,
-  ): Promise<PantryIngredientModel> {
-    const currentQuantity = update.currentQuantity;
-    const minimumQuantity = update.minimumQuantity;
-    const expirationDate = update.expirationDate;
-
-    update.currentQuantity = ingredient.currentQuantity
-      ? ingredient.currentQuantity
-      : update.currentQuantity;
-
-    update.minimumQuantity = ingredient.minimumQuantity
-      ? ingredient.minimumQuantity
-      : update.minimumQuantity;
-
-    update.expirationDate = ingredient.expirationDate
-      ? ingredient.expirationDate
-      : update.expirationDate;
-
-    if (
-      update.currentQuantity !== currentQuantity &&
-      update.minimumQuantity !== minimumQuantity &&
-      update.expirationDate !== expirationDate
-    ) {
-      throw new BadRequest("Mude algo para atualizar");
-    }
-    await update.save({
+  ): Promise<number> {
+    const [affectedRow] = await pantryIngredientModel.update(ingredient, {
+      where: { ingredientId: ingredient.ingredientId, pantryId },
       transaction: t,
     });
 
-    return update;
+    return affectedRow;
   }
 }
 

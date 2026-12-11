@@ -4,6 +4,7 @@ import type { DatabaseModels } from "./index";
 class PantryIngredient extends Model {
   declare pantryId: number;
   declare ingredientId: number;
+  declare unitId: number;
   declare currentQuantity: number;
   declare minimumQuantity: number;
   declare expirationDate: Date;
@@ -19,6 +20,10 @@ class PantryIngredient extends Model {
     PantryIngredient.belongsTo(models.ingredient, {
       foreignKey: "ingredientId",
       as: "ingredient",
+    });
+    PantryIngredient.belongsTo(models.unit, {
+      foreignKey: "unitId",
+      as: "unit",
     });
   }
 }
@@ -46,6 +51,14 @@ export default (sequelize: Sequelize) => {
         references: {
           model: "Ingredients",
           key: "ingredientId",
+        },
+      },
+      unitId: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+        references: {
+          model: "Units",
+          key: "unitId",
         },
       },
       currentQuantity: {
