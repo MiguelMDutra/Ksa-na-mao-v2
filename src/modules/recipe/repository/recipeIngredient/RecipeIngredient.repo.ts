@@ -16,9 +16,11 @@ class RecipeIngredientRepo {
   async getRecipeIngredients(
     recipeId: number,
     offsetLimit?: OffsetLimit,
+    t?: Transaction,
   ): Promise<RecipeIngredientsGet[]> {
     const response = await recipeIngredientModel.findAll({
       where: { recipeId },
+      transaction: t,
       offset: offsetLimit?.offset,
       limit: offsetLimit?.limit,
       attributes: {
