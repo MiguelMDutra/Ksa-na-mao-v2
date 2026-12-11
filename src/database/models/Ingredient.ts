@@ -25,6 +25,10 @@ class Ingredient extends Model {
       foreignKey: "ingredientId",
       as: "recipeEntries",
     });
+    Ingredient.hasMany(models.unitConversionFactor, {
+      foreignKey: "ingredientId",
+      as: "conversionFactors",
+    });
   }
 }
 

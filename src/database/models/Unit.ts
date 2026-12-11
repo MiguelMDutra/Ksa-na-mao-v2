@@ -19,6 +19,10 @@ class Unit extends Model {
       foreignKey: "unitId",
       as: "shoppingListUnits",
     });
+    Unit.hasMany(models.unitConversionFactor, {
+      foreignKey: "unitId",
+      as: "conversionFactors",
+    });
   }
 }
 

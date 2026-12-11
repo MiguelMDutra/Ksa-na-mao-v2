@@ -20,6 +20,7 @@ import followerModel from "./Follower";
 import pantryModel from "./Pantry";
 import ingredientModel from "./Ingredient";
 import unitModel from "./Unit";
+import unitConversionFactorModel from "./UnitConversionFactor";
 import pantryUserModel from "./PantryUser";
 import pantryInviteModel from "./PantryInvite";
 import pantryIngredientModel from "./PantryIngredient";
@@ -39,6 +40,7 @@ const db = {
   pantry: pantryModel(sequelize),
   ingredient: ingredientModel(sequelize),
   unit: unitModel(sequelize),
+  unitConversionFactor: unitConversionFactorModel(sequelize),
   pantryUser: pantryUserModel(sequelize),
   pantryInvite: pantryInviteModel(sequelize),
   pantryIngredient: pantryIngredientModel(sequelize),
