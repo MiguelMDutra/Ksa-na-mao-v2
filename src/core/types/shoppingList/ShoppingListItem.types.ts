@@ -17,6 +17,7 @@ export class ShoppingListItemModel extends Model<
 export interface ListItemCreate {
   shoppingListId: number;
   ingredientId: number;
+  quantity: number;
   amount: number;
   unitId: number;
   purchasedAt?: Date;

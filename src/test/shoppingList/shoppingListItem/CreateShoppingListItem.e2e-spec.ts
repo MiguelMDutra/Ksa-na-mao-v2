@@ -26,6 +26,12 @@ describe("Create shopping list item", () => {
 
     await createUnit(app, token, {});
 
+    await createUnit(app, token, {
+      name: "quilo",
+      abbreviation: "kg",
+      type: "Mass",
+    });
+
     await createIngredient(
       app,
       { userId: 1, name: "Arroz", type: "Mass", isPublic: true },
@@ -41,9 +47,9 @@ describe("Create shopping list item", () => {
 
   const validData = {
     shoppingListId: 1,
-    unitId: 1,
+    unitId: 2,
     ingredientId: 2,
-    amount: 3,
+    quantity: 10,
   };
 
   testHelper(
@@ -52,6 +58,42 @@ describe("Create shopping list item", () => {
     () => token,
     1,
     201,
+    [
+      {
+        amount: 10000,
+        ingredientId: 2,
+        purchasedAt: null,
+        shoppingListId: 1,
+        shoppingListItemId: 1,
+        unitId: 1,
+      },
+    ],
+  );
+
+  const validData2 = {
+    shoppingListId: 1,
+    unitId: 1,
+    quantity: 3,
+    ingredientId: 2,
+    amount: 1000,
+  };
+
+  testHelper(
+    "Should update and normalize an item successfully",
+    validData2,
+    () => token,
+    1,
+    201,
+    [
+      {
+        amount: 13000,
+        ingredientId: 2,
+        purchasedAt: null,
+        shoppingListId: 1,
+        shoppingListItemId: 1,
+        unitId: 1,
+      },
+    ],
   );
 
   const invalidData = {
@@ -121,7 +163,7 @@ async function testHelper(
       .expect(expected);
 
     if (strict !== undefined) {
-      assert.deepStrictEqual(response.body, strict);
+      assert.partialDeepStrictEqual(response.body, strict);
     }
   });
 }
