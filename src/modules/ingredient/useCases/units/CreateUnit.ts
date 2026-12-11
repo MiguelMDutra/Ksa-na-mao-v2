@@ -2,6 +2,10 @@ import BadRequest from "@src/core/errors/BadRequest.error";
 import { UnitCreate, UnitModel } from "@src/core/types/ingredient/Unit.types";
 import { MessageOnly } from "@src/core/types/auxiliary-types/responses/messageOnly";
 import UnitRepository from "../../repository/units/Unit.repository";
+import {
+  MASS_ABBREVIATIONS,
+  VOLUME_ABBREVIATIONS,
+} from "@src/core/constant/measurement";
 
 const unitRepository = new UnitRepository();
 
@@ -14,6 +18,15 @@ class CreateUnit {
     if (data.type !== "Mass" && data.type !== "Volume") {
       throw new BadRequest("Tipo errado.");
     }
+
+    if (data.type === "Mass" && !MASS_ABBREVIATIONS.includes(data.abbreviation))
+      throw new BadRequest("Essa unidade de medida não parece certa!");
+
+    if (
+      data.type === "Volume" &&
+      !VOLUME_ABBREVIATIONS.includes(data.abbreviation)
+    )
+      throw new BadRequest("Essa unidade de medida não parece certa!");
 
     const [unit, created]: [UnitModel, boolean] =
       await unitRepository.createUnit(data);
