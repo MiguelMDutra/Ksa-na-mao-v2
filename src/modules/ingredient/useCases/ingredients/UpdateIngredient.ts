@@ -40,10 +40,10 @@ class UpdateIngredient {
     data.name = data.name !== null ? data.name : ingredient.name;
 
     const newType =
-      data.type === "Solido" || data.type === "Liquido"
+      data.type === "Mass" || data.type === "Volume"
         ? data.type
         : ingredient.type;
-    data.type = newType as "Solido" | "Liquido";
+    data.type = newType as "Mass" | "Volume";
 
     const newIsPublic =
       typeof data.isPublic === "boolean" ? data.isPublic : ingredient.isPublic;

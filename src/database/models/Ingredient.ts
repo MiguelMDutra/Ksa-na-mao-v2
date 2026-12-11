@@ -54,8 +54,8 @@ export default (sequelize: Sequelize) => {
         },
       },
       type: {
-        type: DataTypes.ENUM("Solido", "Liquido"),
-        defaultValue: "Solido",
+        type: DataTypes.ENUM("Mass", "Volume"),
+        defaultValue: "Mass",
         allowNull: false,
       },
       isPublic: {
@@ -87,8 +87,8 @@ export default (sequelize: Sequelize) => {
         available: (userId) => ({
           where: { [Op.or]: { isPublic: true, userId } },
         }),
-        solid: { where: { type: "Solido" } },
-        liquid: { where: { type: "Liquido" } },
+        solid: { where: { type: "Mass" } },
+        liquid: { where: { type: "Volume" } },
       },
     },
   );

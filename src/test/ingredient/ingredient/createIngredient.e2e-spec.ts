@@ -23,20 +23,20 @@ describe("Create ingredient", () => {
   testHelper("Create ingredient successfully", () => token1, 201, {
     userId: 1,
     name: "Arroz",
-    type: "Solido",
+    type: "Mass",
     isPublic: true,
   });
 
   testHelper("Reject ingredient without a name", () => token1, 400, {
     userId: 1,
-    type: "Solido",
+    type: "Mass",
     isPublic: true,
   });
 
   testHelper("Reject ingredient with an existing name", () => token1, 409, {
     userId: 1,
     name: "Arroz",
-    type: "Solido",
+    type: "Mass",
     isPublic: true,
   });
 
@@ -47,7 +47,7 @@ describe("Create ingredient", () => {
     {
       userId: 2,
       name: "Arroz",
-      type: "Solido",
+      type: "Mass",
       isPublic: false,
     },
   );
@@ -59,7 +59,7 @@ describe("Create ingredient", () => {
     {
       userId: 2,
       name: "Feijao",
-      type: "Solido",
+      type: "Mass",
       isPublic: true,
     },
     false,
@@ -68,7 +68,7 @@ describe("Create ingredient", () => {
   testHelper("Reject request without authentication token", () => "", 401, {
     userId: 1,
     name: "Feijão",
-    type: "Solido",
+    type: "Mass",
     isPublic: true,
   });
 });

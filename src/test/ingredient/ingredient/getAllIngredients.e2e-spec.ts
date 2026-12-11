@@ -21,19 +21,19 @@ describe("Get all ingredients", () => {
 
     await postIngredient(
       app,
-      { userId: 1, name: "Arroz", type: "Solido", isPublic: true },
+      { userId: 1, name: "Arroz", type: "Mass", isPublic: true },
       token1,
     );
 
     await postIngredient(
       app,
-      { userId: 1, name: "Feijão", type: "Solido", isPublic: false },
+      { userId: 1, name: "Feijão", type: "Mass", isPublic: false },
       token1,
     );
 
     await postIngredient(
       app,
-      { userId: 2, name: "Macarrão", type: "Solido", isPublic: false },
+      { userId: 2, name: "Macarrão", type: "Mass", isPublic: false },
       token2,
     );
   });

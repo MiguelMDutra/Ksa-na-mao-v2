@@ -23,13 +23,13 @@ describe("Create unit", () => {
   testHelper("Create unit successfully", () => token1, 201, {
     name: "Grama",
     abbreviation: "g",
-    type: "Solido",
+    type: "Mass",
   });
 
   testHelper("Missing required data", () => token1, 400, {
     name: "Grama",
     abbreviation: "",
-    type: "Solido",
+    type: "Mass",
   });
 
   testHelper("Invalid unit type", () => token1, 400, {
@@ -41,19 +41,19 @@ describe("Create unit", () => {
   testHelper("Unit already exists", () => token1, 400, {
     name: "Grama",
     abbreviation: "g",
-    type: "Solido",
+    type: "Mass",
   });
 
   testHelper("User is not admin", () => token2, 403, {
     name: "Quilograma",
     abbreviation: "kg",
-    type: "Solido",
+    type: "Mass",
   });
 
   testHelper("User is not authenticated", () => "", 401, {
     name: "Litro",
     abbreviation: "L",
-    type: "Liquido",
+    type: "Volume",
   });
 });
 

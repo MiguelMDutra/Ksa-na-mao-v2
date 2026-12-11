@@ -23,13 +23,13 @@ describe("Update pantry ingredient", () => {
 
     await postIngredient(
       app,
-      { name: "arroz", type: "Solido", userId: 1 },
+      { name: "arroz", type: "Mass", userId: 1 },
       token,
     );
 
     await postIngredient(
       app,
-      { name: "feijao", type: "Solido", userId: 1 },
+      { name: "feijao", type: "Mass", userId: 1 },
       token,
     );
   });

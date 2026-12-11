@@ -28,13 +28,13 @@ describe("Create shopping list item", () => {
 
     await createIngredient(
       app,
-      { userId: 1, name: "Arroz", type: "Solido", isPublic: true },
+      { userId: 1, name: "Arroz", type: "Mass", isPublic: true },
       token,
     );
 
     await createIngredient(
       app,
-      { userId: 1, name: "Feijão", type: "Solido", isPublic: true },
+      { userId: 1, name: "Feijão", type: "Mass", isPublic: true },
       token,
     );
   });

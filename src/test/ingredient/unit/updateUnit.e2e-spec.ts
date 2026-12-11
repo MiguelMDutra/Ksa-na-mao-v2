@@ -23,38 +23,38 @@ describe("Update unit", () => {
     await createUnit(app, token1, {
       name: "Quilograma",
       abbreviation: "kg",
-      type: "Solido",
+      type: "Mass",
     });
 
     await createUnit(app, token1, {
       name: "Litro",
       abbreviation: "L",
-      type: "Liquido",
+      type: "Volume",
     });
   });
 
   testHelper("Update unit successfully", () => token1, 200, 1, {
     name: "Grama",
     abbreviation: "g",
-    type: "Solido",
+    type: "Mass",
   });
 
   testHelper("Unit does not exist", () => token1, 400, 999, {
     name: "Unidade",
     abbreviation: "un",
-    type: "Solido",
+    type: "Mass",
   });
 
   testHelper("Invalid unit id", () => token1, 400, 0, {
     name: "Grama",
     abbreviation: "g",
-    type: "Solido",
+    type: "Mass",
   });
 
   testHelper("Missing required data", () => token1, 400, 1, {
     name: "Grama",
     abbreviation: "",
-    type: "Solido",
+    type: "Mass",
   });
 
   testHelper("Invalid unit type", () => token1, 400, 1, {
@@ -66,19 +66,19 @@ describe("Update unit", () => {
   testHelper("Unit information already exists", () => token1, 409, 1, {
     name: "Litro",
     abbreviation: "L",
-    type: "Liquido",
+    type: "Volume",
   });
 
   testHelper("User is not admin", () => token2, 403, 1, {
     name: "Quilograma",
     abbreviation: "kg",
-    type: "Solido",
+    type: "Mass",
   });
 
   testHelper("User is not authenticated", () => "", 401, 1, {
     name: "Quilograma",
     abbreviation: "kg",
-    type: "Solido",
+    type: "Mass",
   });
 });
 

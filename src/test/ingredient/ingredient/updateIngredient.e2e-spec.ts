@@ -22,19 +22,19 @@ describe("Update ingredient", () => {
 
     await postIngredient(
       app,
-      { userId: 1, name: "Arroz", type: "Solido", isPublic: true },
+      { userId: 1, name: "Arroz", type: "Mass", isPublic: true },
       token1,
     );
 
     await postIngredient(
       app,
-      { userId: 1, name: "Feijão", type: "Solido", isPublic: false },
+      { userId: 1, name: "Feijão", type: "Mass", isPublic: false },
       token1,
     );
 
     await postIngredient(
       app,
-      { userId: 2, name: "Macarrão", type: "Solido", isPublic: true },
+      { userId: 2, name: "Macarrão", type: "Mass", isPublic: true },
       token2,
     );
   });
@@ -45,7 +45,7 @@ describe("Update ingredient", () => {
     200,
     {
       name: "Arroz integral",
-      type: "Solido",
+      type: "Mass",
       isPublic: false,
     },
     1,
@@ -57,7 +57,7 @@ describe("Update ingredient", () => {
     400,
     {
       name: "Arroz integral",
-      type: "Solido",
+      type: "Mass",
       isPublic: false,
     },
     1,
@@ -69,7 +69,7 @@ describe("Update ingredient", () => {
     403,
     {
       name: "Arroz integral",
-      type: "Solido",
+      type: "Mass",
       isPublic: true,
     },
     1,
@@ -83,7 +83,7 @@ describe("Update ingredient", () => {
     403,
     {
       name: "Arroz modificado",
-      type: "Solido",
+      type: "Mass",
       isPublic: true,
     },
     1,
@@ -95,7 +95,7 @@ describe("Update ingredient", () => {
     403,
     {
       name: "Farinha",
-      type: "Solido",
+      type: "Mass",
       isPublic: true,
     },
     999,
@@ -107,7 +107,7 @@ describe("Update ingredient", () => {
     401,
     {
       name: "Arroz modificado",
-      type: "Solido",
+      type: "Mass",
       isPublic: true,
     },
     1,

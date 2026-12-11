@@ -26,13 +26,13 @@ describe("Get my pantries", () => {
 
     await postIngredient(
       app,
-      { name: "Arroz", type: "Solido", userId: 1 },
+      { name: "Arroz", type: "Mass", userId: 1 },
       token,
     );
 
     await postIngredient(
       app,
-      { name: "Feijão", type: "Solido", userId: 1 },
+      { name: "Feijão", type: "Mass", userId: 1 },
       token,
     );
 

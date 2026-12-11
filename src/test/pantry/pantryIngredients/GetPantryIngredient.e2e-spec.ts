@@ -23,13 +23,13 @@ describe("Get pantry ingredient", () => {
 
     await postIngredient(
       app,
-      { name: "arroz", type: "Solido", userId: 1 },
+      { name: "arroz", type: "Mass", userId: 1 },
       token,
     );
 
     await postIngredient(
       app,
-      { name: "feijao", type: "Solido", userId: 1 },
+      { name: "feijao", type: "Mass", userId: 1 },
       token,
     );
 
@@ -66,7 +66,7 @@ describe("Get pantry ingredient", () => {
       id: 1,
       ingredient: {
         name: "arroz",
-        type: "Solido",
+        type: "Mass",
       },
       ingredientId: 1,
       minimumQuantity: null,
@@ -79,7 +79,7 @@ describe("Get pantry ingredient", () => {
       id: 2,
       ingredient: {
         name: "feijao",
-        type: "Solido",
+        type: "Mass",
       },
       ingredientId: 2,
       minimumQuantity: null,

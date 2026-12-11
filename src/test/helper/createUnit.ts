@@ -8,12 +8,12 @@ export default async (
     name,
     abbreviation,
     type,
-  }: { name?: string; abbreviation?: string; type?: "Solido" | "Liquido" },
+  }: { name?: string; abbreviation?: string; type?: "Mass" | "Volume" },
 ): Promise<void> => {
   const body = {
     name: name ?? "grama",
     abbreviation: abbreviation ?? "g",
-    type: type ?? "Solido",
+    type: type ?? "Mass",
   };
 
   await request(app)

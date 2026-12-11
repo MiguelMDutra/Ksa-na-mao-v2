@@ -13,7 +13,7 @@ class UpdateUnit {
       throw new BadRequest("Está faltando um dado obrigatório.");
     }
 
-    if (data.type !== "Solido" && data.type !== "Liquido") {
+    if (data.type !== "Mass" && data.type !== "Volume") {
       throw new BadRequest("Tipo errado.");
     }
 

@@ -25,13 +25,13 @@ describe("Get units", () => {
     await createUnit(app, token1, {
       name: "Quilograma",
       abbreviation: "kg",
-      type: "Solido",
+      type: "Mass",
     });
 
     await createUnit(app, token1, {
       name: "Litro",
       abbreviation: "L",
-      type: "Liquido",
+      type: "Volume",
     });
   });
 
@@ -46,7 +46,7 @@ describe("Get units", () => {
   });
 
   testHelper("Get unit by type", () => token2, 200, {
-    type: "Liquido",
+    type: "Volume",
   });
 
   testHelper("No units found", () => token2, 200, {

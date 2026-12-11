@@ -23,7 +23,7 @@ describe("Create pantry ingredient", () => {
 
     await postIngredient(
       app,
-      { name: "arroz", type: "Solido", userId: 1 },
+      { name: "arroz", type: "Mass", userId: 1 },
       token,
     );
   });

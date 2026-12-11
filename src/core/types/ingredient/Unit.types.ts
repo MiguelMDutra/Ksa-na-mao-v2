@@ -16,11 +16,11 @@ export class UnitModel extends Model<
 export interface UnitCreate {
   name: string;
   abbreviation: string;
-  type: "Solido" | "Liquido";
+  type: "Mass" | "Volume";
 }
 
 export interface UnitUpdate {
   name?: string;
   abbreviation?: string;
-  type?: "Solido" | "Liquido";
+  type?: "Mass" | "Volume";
 }

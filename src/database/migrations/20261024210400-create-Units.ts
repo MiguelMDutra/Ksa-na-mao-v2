@@ -18,8 +18,8 @@ export default {
         allowNull: true,
       },
       type: {
-        type: DataTypes.ENUM("Solido", "Liquido"),
-        defaultValue: "Solido",
+        type: DataTypes.ENUM("Mass", "Volume"),
+        defaultValue: "Mass",
         allowNull: false,
       },
     });

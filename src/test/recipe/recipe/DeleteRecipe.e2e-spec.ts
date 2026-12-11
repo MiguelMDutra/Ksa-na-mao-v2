@@ -21,7 +21,7 @@ describe("Delete recipe", () => {
 
     await createIngredient(
       app,
-      { userId: 1, name: "Arroz", type: "Solido", isPublic: true },
+      { userId: 1, name: "Arroz", type: "Mass", isPublic: true },
       token,
     );
 

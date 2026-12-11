@@ -19,12 +19,12 @@ export class IngredientModel extends Model<
 export interface IngredientCreate {
   userId: number;
   name: string;
-  type?: "Solido" | "Liquido";
+  type?: "Mass" | "Volume";
   isPublic?: boolean;
 }
 
 export interface IngredientUpdate {
   name: string;
-  type: "Solido" | "Liquido";
+  type: "Mass" | "Volume";
   isPublic?: boolean;
 }
