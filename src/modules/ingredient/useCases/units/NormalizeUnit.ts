@@ -7,17 +7,22 @@ import unitConverter from "@src/helpers/unit/unitConverter";
 import UnitConversionFactorRepository from "@src/modules/ingredient/repository/unitConversionFactor/UnitConversionFactor.repository";
 import UnitHelper from "@src/modules/ingredient/repository/units/Unit.HELPER";
 import UnitRepository from "../../repository/units/Unit.repository";
+import IngredientHelper from "@src/modules/ingredient/repository/ingredients/Ingredients.HELPER";
 
 const unitConversionFactorRepository = new UnitConversionFactorRepository();
 const unitHelper = new UnitHelper();
 const unitRepository = new UnitRepository();
+const ingredientHelper = new IngredientHelper();
 
 class NormalizeUnitAndQuantity {
   async execute(
     unitId: number,
     ingredientId: number,
     quantity: number,
+    userId: number,
   ): Promise<[number, number]> {
+    await ingredientHelper.getAccessibleIngredient(ingredientId, userId);
+
     const unit = await unitHelper.getUnitById(unitId);
     if (!unit) throw new NotFound("Unidade não encontrada");
 

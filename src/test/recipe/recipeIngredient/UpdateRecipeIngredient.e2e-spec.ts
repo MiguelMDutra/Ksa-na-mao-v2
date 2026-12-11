@@ -17,7 +17,17 @@ describe("Update recipe ingredient", () => {
 
     token = await createUser(app, { role: "admin" });
 
-    await createUnit(app, token, { abbreviation: "L", name: "Litro" });
+    await createUnit(app, token, {
+      abbreviation: "ml",
+      name: "mililitro",
+      type: "Volume",
+    });
+
+    await createUnit(app, token, {
+      abbreviation: "L",
+      name: "Litro",
+      type: "Volume",
+    });
     await createUnit(app, token, {});
 
     await createIngredient(

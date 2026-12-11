@@ -8,16 +8,12 @@ import BadRequest from "@src/core/errors/BadRequest.error";
 import models from "@src/database/models";
 import RecipeHelper from "../../repository/recipe/Recipe.HELPER";
 import RecipeIngredientRepo from "../../repository/recipeIngredient/RecipeIngredient.repo";
-import UnitRepo from "@src/modules/ingredient/repository/units/Unit.repository";
-import IngredientHelper from "@src/modules/ingredient/repository/ingredients/Ingredients.HELPER";
 import NormalizeUnit from "@src/modules/ingredient/useCases/units/NormalizeUnit";
 import { Transaction } from "sequelize";
 
 const recipeHelper = new RecipeHelper();
 const recipeIngredientRepo = new RecipeIngredientRepo();
-const unitRepo = new UnitRepo();
 const normalizeUnit = new NormalizeUnit();
-const ingredientHelper = new IngredientHelper();
 const sequelize = models.sequelize;
 
 class CreateRecipeIngredient {
@@ -51,20 +47,11 @@ class CreateRecipeIngredient {
     async function create(t2: Transaction): Promise<void> {
       await Promise.all(
         data.map(async (recipeIngredient) => {
-          await ingredientHelper.getAccessibleIngredient(
-            recipeIngredient.ingredientId,
-            userId,
-          );
-
-          if (!(await unitRepo.getUnits({ unitId: recipeIngredient.unitId })))
-            throw new BadRequest("Essa unidade não está cadastrada!");
-
-          if (recipeIngredient.quantity <= 0) return;
-
           const [quantity, unitId] = await normalizeUnit.execute(
             recipeIngredient.unitId,
             recipeIngredient.ingredientId,
             recipeIngredient.quantity,
+            userId,
           );
 
           const normalizedIngredient = {
