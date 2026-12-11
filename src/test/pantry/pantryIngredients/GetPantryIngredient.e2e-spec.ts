@@ -7,6 +7,7 @@ import { clearDatabase } from "@src/test/helper/clearDataBase";
 import createUser from "@src/test/helper/createUser";
 import postIngredient from "@src/test/helper/postIngredient";
 import createPantryIngredient from "@src/test/helper/createPantryIngredient";
+import createUnit from "@src/test/helper/createUnit";
 
 let token: string;
 let token2: string;
@@ -15,7 +16,7 @@ describe("Get pantry ingredient", () => {
   before(async () => {
     await clearDatabase();
 
-    token = await createUser(app, {});
+    token = await createUser(app, { role: "admin" });
     token2 = await createUser(app, {
       username: "newname",
       email: "newEmail@gmail.com",
@@ -26,6 +27,8 @@ describe("Get pantry ingredient", () => {
       { name: "arroz", type: "Mass", userId: 1 },
       token,
     );
+
+    await createUnit(app, token, {});
 
     await postIngredient(
       app,
@@ -40,6 +43,7 @@ describe("Get pantry ingredient", () => {
         {
           ingredientId: 1,
           currentQuantity: 10,
+          unitId: 1,
         },
       ],
       1,
@@ -52,6 +56,7 @@ describe("Get pantry ingredient", () => {
         {
           ingredientId: 2,
           currentQuantity: 67,
+          unitId: 1,
         },
       ],
       1,

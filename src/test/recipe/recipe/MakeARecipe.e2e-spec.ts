@@ -37,6 +37,7 @@ describe("Make a recipe", () => {
           ingredientId: 1,
           currentQuantity: 3,
           minimumQuantity: 2,
+          unitId: 1,
         },
       ],
       1,
